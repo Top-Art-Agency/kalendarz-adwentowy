@@ -1,0 +1,224 @@
+{
+ "days": [
+  {
+   "src": "zdjecia/01.jpg",
+   "kind": "image",
+   "cap": "Pierwszy wspólny event i my jak te ufolody zaczęliśmy zwiedzać wspólnie świat!!!",
+   "game": "zdrapka",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "zdjecia/02.jpg",
+   "kind": "image",
+   "cap": "",
+   "game": "papier",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "zdjecia/03.jpg",
+   "kind": "image",
+   "cap": "",
+   "game": "prezent",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "zdjecia/04.jpg",
+   "kind": "image",
+   "cap": "",
+   "game": "szron",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "zdjecia/05.mp4?v=1795878507037",
+   "kind": "video",
+   "cap": "",
+   "game": "banki",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "kurtyna",
+   "q": "",
+   "a": "",
+   "v": {
+    "t": "Masaż pleców",
+    "d": "30 minut, z olejkiem i dobrą muzyką",
+    "w": "31 stycznia"
+   }
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "swieczka",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "zagadka",
+   "q": "Kto jest najlepszą przyjaciółką na świecie?",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "puzzle",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "prezent",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "zdrapka",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "kurtyna",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "banki",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "szron",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "zagadka",
+   "q": "Gdzie się poznałyśmy?",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "papier",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "swieczka",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "puzzle",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "zdrapka",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "prezent",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "banki",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "kurtyna",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "szron",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "puzzle",
+   "q": "",
+   "a": "",
+   "v": null
+  }
+ ]
+}
