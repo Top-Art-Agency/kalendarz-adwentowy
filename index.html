@@ -163,7 +163,7 @@ footer{margin-top:40px;color:var(--soft);font-size:14px;text-align:center}
     <div class="wallet" id="wallet"></div>
   </section>
   <section id="kolaz">
-    <h2>Nasz grudzień w jednym kadrze</h2>
+    <h2>Nasza przyjaźń w jednym kadrze</h2>
     <div id="collageWrap"></div>
   </section>
   <footer>Dla Wikusi, z miłością ✦ Wesołych Świąt</footer>
@@ -237,7 +237,7 @@ const PHOTOS = [
 
 const ORDER=[7,24,19,12,2,14,1,23,10,6,5,17,21,3,8,18,9,16,20,11,15,13,4,22];
 const BIG={24:"w2 h2",1:"w2",12:"h2",6:"w2",18:"h2",9:"w2",15:"w2",20:"w2",3:"h2",17:"h2"};
-const preview=!STANDALONE&&location.hash==="#podglad";
+const preview=location.hash==="#podglad"&&(!STANDALONE||(()=>{try{return !!localStorage.getItem("gh-cfg")}catch(e){return false}})());
 const now=new Date();
 const today=(now.getFullYear()===YEAR&&now.getMonth()===11)?now.getDate():(now.getFullYear()>YEAR?99:0);
 const unlocked=d=>preview||today>=d;
@@ -433,7 +433,7 @@ status();drawGrid();collage();
 /* pliki obok strony (np. zdjecia/01.jpg): jeśli którego brakuje, pokaż zastępczy obrazek */
 PHOTOS.forEach(p=>{if(!p.src||/^(data:|\/_blob\/)/.test(p.src))return;
   const el=p.kind==="video"?document.createElement("video"):new Image();
-  el.onerror=()=>{p.src="";drawGrid();collage()};if(p.kind==="video")el.preload="metadata";el.src=p.src});
+  const probed=p.src;el.onerror=()=>{if(p.src!==probed)return;p.src="";drawGrid();collage()};if(p.kind==="video")el.preload="metadata";el.src=probed});
 
 /* ---------- dane zapisane w bazie + tryb edycji ---------- */
 const GAME_NAMES={zdrapka:"Zdrapka",szron:"Szron",prezent:"Potrząśnij prezentem",papier:"Rozerwij papier",banki:"Bańki",kurtyna:"Kurtyna",swieczka:"Świeczka",zagadka:"Zagadka",puzzle:"Puzzle"};
