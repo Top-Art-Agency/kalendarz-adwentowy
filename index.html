@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalendarz adwentowy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: czuły, ciepły, zabawny — prezent od przyjaciela
+   IDEA: tekturowy kalendarz adwentowy; za każdym okienkiem inna mała zabawa
+   PICTURE: siatka 24 okienek, a po otwarciu scena z zabawą (zdrapka, prezent, kurtyna…)
+   COLOUR and TYPE: głęboka jodła, żurawina, śnieżna biel, złoto; DM Serif Display + Nunito
+   LAYOUT: tytuł, kalendarz, kolaż odsłaniany 24 grudnia; zabawy w oknie na środku */
+:root{color-scheme:dark;--bg:#0e3628;--bg2:#0a2a1f;--ink:#f6f2ea;--soft:#bcd2c6;--red:#b8283a;--snow:#f4f1ea;--pine:#2f6b52;--gold:#e8c26a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#14503a 0%,var(--bg) 45%,var(--bg2) 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,56px) max(4vw,14px) 64px}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+h2{font:400 clamp(28px,4.5vw,38px)/1.1 "DM Serif Display",Georgia,serif;margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 26px;max-width:60ch}
+#status{display:inline-block;background:rgba(255,255,255,.08);border-radius:999px;padding:6px 14px;margin-bottom:22px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(92px,13vw,140px);grid-auto-flow:dense;gap:clamp(8px,1.2vw,14px);background:#082219;padding:clamp(10px,1.6vw,18px);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 2px rgba(232,194,106,.25)}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+.door{position:relative;perspective:900px;border:0;padding:0;background:#061a13;border-radius:10px;cursor:pointer;font:inherit;color:inherit}
+.door:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pic{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:#061a13}
+.pic .media{width:100%;height:100%;object-fit:cover;display:block}
+.lid{position:absolute;inset:0;border-radius:10px;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1),box-shadow .9s;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -6px 0 rgba(0,0,0,.18);backface-visibility:hidden}
+.lid b{font:400 clamp(28px,4.4vw,48px)/1 "DM Serif Display",Georgia,serif;color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.c0 .lid{background:linear-gradient(160deg,#c93245,var(--red))}
+.c1 .lid{background:linear-gradient(160deg,#fffdf7,#e7e1d4)}.c1 .lid b{color:#a8202f}
+.c2 .lid{background:linear-gradient(160deg,#3a7d61,var(--pine))}
+.lid i{position:absolute;right:8px;bottom:6px;font-style:normal;font-size:13px;opacity:.6}
+.open .lid{transform:rotateY(-108deg);box-shadow:-10px 0 18px rgba(0,0,0,.35)}
+.open{z-index:2}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--snow);color:#1b1b1b;padding:12px 18px;border-radius:12px;font-weight:700;transition:transform .35s;z-index:50;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.on{transform:translate(-50%,0)}
+/* okno z zabawą */
+.box{position:fixed;inset:0;background:rgba(3,15,10,.9);display:none;place-items:center;z-index:45;padding:16px;overflow:auto}
+.box.on{display:grid}
+.card{width:min(92vw,520px);text-align:center}
+.hint{font-weight:800;font-size:17px;margin:0 0 12px;color:var(--gold);min-height:1.5em}
+#stage{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#061a13;box-shadow:0 20px 60px rgba(0,0,0,.6);touch-action:none;user-select:none;-webkit-user-select:none}
+#stage>.media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .3s}
+.layer{position:absolute;inset:0;transition:opacity .7s,transform .7s}
+.layer.gone{opacity:0;pointer-events:none}
+#cap{margin-top:14px;font-size:17px;min-height:1.6em}
+#cap b{font-family:"DM Serif Display",serif;font-weight:400;color:var(--gold);font-size:22px;margin-right:8px}
+.x{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer;z-index:46}
+.bar{height:8px;background:rgba(255,255,255,.12);border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .15s}
+.btn{font:800 16px Nunito,sans-serif;border:0;border-radius:999px;padding:12px 22px;min-height:44px;background:var(--gold);color:#2a1c00;cursor:pointer;margin-top:12px}
+/* prezent */
+.gift{position:absolute;inset:12%;border-radius:10px;background:linear-gradient(90deg,transparent 44%,var(--gold) 44% 56%,transparent 56%),linear-gradient(0deg,transparent 44%,var(--gold) 44% 56%,transparent 56%),linear-gradient(150deg,#d23a4c,#8f1a2a);box-shadow:0 18px 30px rgba(0,0,0,.4);cursor:grab}
+.gift::before,.gift::after{content:"";position:absolute;top:-16%;left:50%;width:26%;height:22%;border:9px solid var(--gold);border-radius:50% 50% 0 50%;transform:translateX(-100%) rotate(-10deg)}
+.gift::after{transform:rotate(10deg) scaleX(-1);transform-origin:left}
+.giftbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#1c5a42,#08241a)}
+/* papier */
+.paper{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.paper button{border:0;margin:-1px;cursor:pointer;background:repeating-linear-gradient(45deg,#c62f42 0 14px,#f4efe3 14px 28px);transition:transform .7s,opacity .7s;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.paper button.fly{opacity:0;pointer-events:none}
+/* bańki */
+.bub{position:absolute;width:20%;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(190,230,255,.35) 35%,rgba(120,180,255,.15) 70%,rgba(255,255,255,.5));box-shadow:0 0 0 2px rgba(255,255,255,.35);animation:float 3s ease-in-out infinite alternate;transition:transform .25s,opacity .25s}
+.bub.pop{transform:scale(1.6);opacity:0;pointer-events:none}
+@keyframes float{to{translate:0 -14px}}
+/* kurtyna */
+.curt{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#8f1a2a 0 18px,#b8283a 18px 30px,#7a1423 30px 40px);box-shadow:inset 0 -14px 0 var(--gold),0 10px 30px rgba(0,0,0,.6);display:grid;place-items:center}
+.curt span{font:400 30px "DM Serif Display",serif;color:var(--gold);text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.cord{position:absolute;left:50%;top:100%;width:4px;height:60px;background:var(--gold);transform:translateX(-50%)}
+.cord::after{content:"";position:absolute;left:50%;bottom:-18px;width:30px;height:30px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 35%,#fff3c4,var(--gold) 55%,#a8822a)}
+.handle{position:absolute;left:50%;bottom:0;width:90px;height:90px;transform:translateX(-50%);cursor:grab;z-index:3}
+/* świeczka */
+.candle{position:absolute;left:50%;bottom:0;width:44px;height:30%;transform:translateX(-50%);background:linear-gradient(90deg,#efe6d6,#fffaf0 40%,#d9ccb4);border-radius:6px 6px 0 0}
+.flame{position:absolute;left:50%;bottom:100%;width:26px;height:46px;margin-left:-13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff,#ffd75a 40%,#ff8a1e 70%,transparent 72%);transform-origin:50% 100%;animation:flick .15s infinite alternate}
+@keyframes flick{to{rotate:3deg;scale:1 1.06}}
+/* zagadka */
+.quiz{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(6,26,19,.55)}
+.quiz form{background:rgba(10,42,31,.92);border:1px solid rgba(232,194,106,.4);padding:20px;border-radius:14px;width:100%}
+.quiz p{margin:0 0 12px;font-weight:800;font-size:18px}
+.quiz input{width:100%;font:16px Nunito,sans-serif;padding:12px;border-radius:10px;border:0}
+/* puzzle */
+.puz{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#061a13}
+.puz button{border:0;padding:0;cursor:pointer;background-size:300% 300%;transition:outline .1s}
+.puz button.sel{outline:4px solid var(--gold);outline-offset:-4px;z-index:2}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+/* kolaż */
+#kolaz{margin-top:56px}
+.collage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(70px,11vw,130px);grid-auto-flow:dense;gap:6px;margin-top:18px;background:var(--snow);padding:10px;border-radius:6px;transform:rotate(-.6deg);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.collage>div{overflow:hidden;border-radius:3px;opacity:0;transform:scale(.85);transition:opacity .6s,transform .6s}
+.collage.show>div{opacity:1;transform:none}
+.collage .media{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.wait{margin-top:18px;border:2px dashed rgba(232,194,106,.4);border-radius:16px;padding:34px 20px;text-align:center;color:var(--soft)}
+footer{margin-top:40px;color:var(--soft);font-size:14px;text-align:center}
+/* filmy */
+.play{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:12px;pointer-events:none}
+.collage>div{position:relative}.thumbw{position:relative;width:96px;height:96px}
+@media(max-width:600px){.thumbw{width:72px;height:72px}}
+/* vouchery */
+.ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;margin:16px auto 0;max-width:460px;text-align:left;color:#2a1c00;background:linear-gradient(120deg,#f6dd92,#e8c26a 55%,#d7aa48);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.4);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.ticket .tm{padding:16px 18px}
+.ticket small{font-weight:800;opacity:.7}
+.ticket h3{font:400 26px/1.1 "DM Serif Display",serif;margin:2px 0 6px}
+.ticket p{margin:0;font-size:15px}
+.ticket .stub{border-left:2px dashed rgba(42,28,0,.35);display:grid;place-items:center;text-align:center;font:400 30px/1 "DM Serif Display",serif;padding:8px}
+.ticket .stub span{display:block;font:800 11px Nunito,sans-serif;margin-top:4px}
+.ticket::before,.ticket::after{content:"";position:absolute;right:83px;width:18px;height:18px;border-radius:50%;background:#0a2a1f}
+.ticket::before{top:-9px}.ticket::after{bottom:-9px}
+.ticket .use{font:800 14px Nunito,sans-serif;border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:#2a1c00;color:#f6dd92;cursor:pointer;margin-top:10px}
+.ticket.used{filter:grayscale(.7) brightness(.85)}
+.ticket .stamp{position:absolute;right:110px;top:50%;transform:translateY(-50%) rotate(-14deg);border:3px solid #a8202f;color:#a8202f;font:800 18px Nunito,sans-serif;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.4)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#portfel{margin-top:56px}
+.wallet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.wallet .ticket{margin:0;max-width:none;animation:none}
+.vbox{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,180px);gap:8px;padding:10px;border-radius:10px;background:rgba(232,194,106,.1);border:1px solid rgba(232,194,106,.3)}
+.vbox[hidden]{display:none}
+/* edycja */
+#edBtn{position:fixed;right:16px;bottom:16px;z-index:25;display:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ed{position:fixed;inset:0;z-index:40;background:#0a2a1f;overflow:auto;display:none;padding:0 max(4vw,14px) 40px}
+.ed.on{display:block}
+.edtop{position:sticky;top:0;z-index:2;background:#0a2a1f;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.edtop h2{margin:0;font-size:28px}
+.edtop .btn{margin:0}
+.btn.ghost{background:rgba(255,255,255,.12);color:var(--ink)}
+#edMsg{color:var(--soft);font-size:14px;width:100%}
+.row{display:grid;grid-template-columns:44px 96px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);max-width:900px;margin:0 auto}
+.row>b{font:400 30px/1 "DM Serif Display",serif;color:var(--gold);padding-top:6px}
+.thumb{width:96px;height:96px;border-radius:10px;object-fit:cover;background:#061a13;display:block}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,180px);gap:8px}
+.fields input,.fields select{font:16px Nunito,sans-serif;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:#0e3628;color:var(--ink);min-height:44px;width:100%}
+.fields .full{grid-column:1/-1}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acts label,.acts button{font:700 14px Nunito,sans-serif;border:0;border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;background:var(--gold);color:#2a1c00;cursor:pointer}
+.acts button{background:rgba(255,255,255,.12);color:var(--ink)}
+.acts input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.acts small{color:var(--soft)}
+@media(max-width:600px){.row{grid-template-columns:72px minmax(0,1fr)}.row>b{grid-column:1/-1;font-size:24px}.thumb{width:72px;height:72px}.fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid,.collage{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-auto-rows:84px}}
+@media(prefers-reduced-motion:reduce){.lid,.collage>div,.layer{transition:none}#snow{display:none}.shake,.bub,.flame{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+  <h1>Dla Ciebie, na każdy dzień grudnia</h1>
+  <p class="lead">24 okienka, 24 zdjęcia — i za każdym mała zabawa. Okienko otwiera się dopiero w swoim dniu, więc bez podglądania!</p>
+  <div id="status"></div>
+  <div id="remind" hidden style="display:none;flex-wrap:wrap;gap:10px;align-items:center;margin:-8px 0 22px">
+    <label for="rHour" style="color:var(--soft)">Przypominaj mi codziennie o</label>
+    <input id="rHour" type="time" value="08:00" style="font:16px Nunito,sans-serif;padding:8px 10px;border-radius:10px;border:0;min-height:44px">
+    <button class="btn" id="rBtn" style="margin:0">🔔 Dodaj przypomnienia do kalendarza</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <section id="portfel" hidden>
+    <h2>Twoje vouchery</h2>
+    <p class="lead" style="margin:0">Zbierają się tu wszystkie bony z otwartych okienek. Pokaż mi go, kiedy chcesz z niego skorzystać!</p>
+    <div class="wallet" id="wallet"></div>
+  </section>
+  <section id="kolaz">
+    <h2>Nasz grudzień w jednym kadrze</h2>
+    <div id="collageWrap"></div>
+  </section>
+  <footer>Z miłością ✦ Wesołych Świąt</footer>
+</main>
+
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Okienko">
+  <button class="x" id="close" aria-label="Zamknij">×</button>
+  <div class="card">
+    <p class="hint" id="hint"></p>
+    <div id="stage"></div>
+    <div id="extra"></div>
+    <div id="cap"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<button class="btn" id="edBtn">✎ Edytuj kalendarz</button>
+<div class="ed" id="ed" role="dialog" aria-modal="true" aria-label="Edycja kalendarza">
+  <div class="edtop">
+    <h2>Edycja kalendarza</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="edClose">Zamknij</button><button class="btn ghost" id="edExport">⬇ Wersja bez Claude</button><button class="btn" id="edSave">Zapisz zmiany</button></div>
+    <div id="edMsg">Ten panel widzisz tylko Ty. Wgraj zdjęcia, wpisz podpisy i wybierz zabawy, a potem kliknij „Zapisz zmiany”.</div>
+  </div>
+  <div id="edRows"></div>
+</div>
+
+<script>
+{
+const STANDALONE=true;
+const SELF_JS=document.currentScript?document.currentScript.textContent:"";
+const PRISTINE=(()=>{const b=document.body.cloneNode(true);b.querySelectorAll("script,#ed,#edBtn").forEach(n=>n.remove());return b.innerHTML})();
+const HEAD=(()=>{const h=document.head.cloneNode(true);h.querySelectorAll("script").forEach(n=>n.remove());return h.innerHTML})();
+/* ====== TU WSTAW ZDJĘCIA, PODPISY I ZABAWY ======
+   Zdjęcia wrzuć do folderu "zdjecia" obok tego pliku jako 01.jpg, 02.jpg … 24.jpg.
+   Film zamiast zdjęcia: zmień np. src:"zdjecia/05.jpg" na src:"zdjecia/05.mp4",kind:"video"
+   cap = podpis, v = voucher (t = na co, d = opis, w = ważny do); usuń v:{…}, jeśli nie chcesz vouchera
+   game: zdrapka | szron | prezent | papier | banki | kurtyna | swieczka | zagadka | puzzle
+   dla zagadki: q = pytanie, a = odpowiedź (kilka wariantów rozdziel znakiem |, puste = każda odpowiedź OK) */
+const YEAR = 2026;
+const PHOTOS = [
+ {src:"zdjecia/01.jpg",cap:"",game:"zdrapka"},
+ {src:"zdjecia/02.jpg",cap:"",game:"papier"},
+ {src:"zdjecia/03.jpg",cap:"",game:"prezent"},
+ {src:"zdjecia/04.jpg",cap:"",game:"szron"},
+ {src:"zdjecia/05.jpg",cap:"",game:"banki"},
+ {src:"zdjecia/06.jpg",cap:"",game:"kurtyna",v:{t:"Masaż pleców",d:"30 minut, z olejkiem i dobrą muzyką",w:"31 stycznia"}},
+ {src:"zdjecia/07.jpg",cap:"",game:"swieczka"},
+ {src:"zdjecia/08.jpg",cap:"",game:"zagadka",q:"Kto jest najlepszą przyjaciółką na świecie?",a:""},
+ {src:"zdjecia/09.jpg",cap:"",game:"puzzle"},
+ {src:"zdjecia/10.jpg",cap:"",game:"prezent"},
+ {src:"zdjecia/11.jpg",cap:"",game:"zdrapka"},
+ {src:"zdjecia/12.jpg",cap:"",game:"kurtyna"},
+ {src:"zdjecia/13.jpg",cap:"",game:"banki"},
+ {src:"zdjecia/14.jpg",cap:"",game:"szron"},
+ {src:"zdjecia/15.jpg",cap:"",game:"zagadka",q:"Gdzie się poznałyśmy?",a:""},
+ {src:"zdjecia/16.jpg",cap:"",game:"papier"},
+ {src:"zdjecia/17.jpg",cap:"",game:"swieczka"},
+ {src:"zdjecia/18.jpg",cap:"",game:"puzzle"},
+ {src:"zdjecia/19.jpg",cap:"",game:"zdrapka"},
+ {src:"zdjecia/20.jpg",cap:"",game:"prezent"},
+ {src:"zdjecia/21.jpg",cap:"",game:"banki"},
+ {src:"zdjecia/22.jpg",cap:"",game:"kurtyna"},
+ {src:"zdjecia/23.jpg",cap:"",game:"szron"},
+ {src:"zdjecia/24.jpg",cap:"",game:"puzzle"}
+];
+/* ================================================ */
+
+const ORDER=[7,19,2,14,23,10,5,17,1,21,12,8,24,3,16,11,6,20,13,4,22,9,15,18];
+const BIG={24:"w2 h2",1:"w2",12:"h2",6:"w2",18:"h2"};
+const preview=!STANDALONE&&location.hash==="#podglad";
+const now=new Date();
+const today=(now.getFullYear()===YEAR&&now.getMonth()===11)?now.getDate():(now.getFullYear()>YEAR?99:0);
+const unlocked=d=>preview||today>=d;
+let opened=[];try{opened=JSON.parse(localStorage.getItem("adwent-open")||"[]")}catch(e){}
+let used=[];try{used=JSON.parse(localStorage.getItem("adwent-used")||"[]")}catch(e){}
+const saveUsed=()=>{try{localStorage.setItem("adwent-used",JSON.stringify(used))}catch(e){}};
+function ticket(d){const v=PHOTOS[d-1].v;if(!v||!v.t)return"";const u=used.includes(d);
+  return `<div class="ticket ${u?"used":""}" data-v="${d}"><div class="tm"><small>Voucher na</small><h3>${esc(v.t)}</h3>${v.d?`<p>${esc(v.d)}</p>`:""}${v.w?`<p><small>Ważny do: ${esc(v.w)}</small></p>`:""}
+  ${u?"":`<button class="use" type="button" data-use="${d}">Wykorzystaj</button>`}</div><div class="stub">${d}<span>grudnia</span></div>${u?'<div class="stamp">Wykorzystany</div>':""}</div>`}
+function wallet(){const ds=PHOTOS.map((p,i)=>i+1).filter(d=>p_ok(d));$("portfel").hidden=!ds.length;$("wallet").innerHTML=ds.map(ticket).join("")}
+const p_ok=d=>{const v=PHOTOS[d-1].v;return v&&v.t&&unlocked(d)&&opened.includes(d)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-use]");if(!b)return;const d=+b.dataset.use;
+  if(b.dataset.sure){used.push(d);saveUsed();wallet();const t=document.querySelector(`#cap [data-v="${d}"]`);if(t)t.outerHTML=ticket(d);toast("Voucher wykorzystany — miłej zabawy! ✦")}
+  else{b.dataset.sure=1;b.textContent="Na pewno? Kliknij jeszcze raz"}});
+const save=()=>{try{localStorage.setItem("adwent-open",JSON.stringify(opened))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l").replace(/[^a-z0-9]/g,"");
+
+/* zastępcze obrazki, dopóki nie ma zdjęć */
+const ph={};
+const isVid=d=>PHOTOS[d-1].kind==="video"&&!!PHOTOS[d-1].src;
+function media(d,mode,cls=""){const s=esc(srcOf(d));
+  if(!isVid(d))return `<img class="media ${cls}" src="${s}" alt="Dzień ${d}" ${mode==="stage"?"":'loading="lazy"'}>`;
+  return mode==="stage"?`<video class="media ${cls}" src="${s}" muted playsinline loop autoplay preload="auto"></video>`
+    :`<video class="media ${cls}" src="${s}#t=0.5" muted playsinline preload="metadata"></video><span class="play">▶</span>`}
+function frameOf(d){return new Promise(r=>{if(!isVid(d))return r(srcOf(d));
+  const v=document.createElement("video");let ok=false;v.muted=true;v.playsInline=true;v.preload="auto";
+  const fail=setTimeout(()=>{if(!ok)r(srcOf(d))},6000);
+  v.onloadeddata=()=>{try{v.currentTime=Math.min(.5,(v.duration||1)/2)}catch(e){}};
+  v.onseeked=()=>{try{const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);ok=true;clearTimeout(fail);r(c.toDataURL("image/jpeg",.85))}catch(e){}};
+  v.onerror=()=>{clearTimeout(fail);r(srcOf(d))};v.src=PHOTOS[d-1].src})}
+function srcOf(d){
+  const p=PHOTOS[d-1];if(p.src)return p.src;if(ph[d])return ph[d];
+  const c=document.createElement("canvas");c.width=c.height=600;const x=c.getContext("2d");
+  const hues=[[200,40,60],[40,110,80],[230,180,90],[30,80,140]][d%4];
+  const g=x.createLinearGradient(0,0,600,600);g.addColorStop(0,`rgb(${hues})`);g.addColorStop(1,"#0a2a1f");x.fillStyle=g;x.fillRect(0,0,600,600);
+  x.fillStyle="rgba(255,255,255,.12)";for(let i=0;i<40;i++){x.beginPath();x.arc((i*137)%600,(i*251)%600,8+(i%5)*6,0,7);x.fill()}
+  x.fillStyle="#fff";x.textAlign="center";x.font="bold 220px Georgia";x.fillText(d,300,330);x.font="34px sans-serif";x.fillText("tu będzie zdjęcie",300,420);
+  return ph[d]=c.toDataURL("image/jpeg",.85);
+}
+
+function status(){
+  const s=$("status");
+  if(preview){s.textContent="Tryb podglądu — wszystko odblokowane";return}
+  if(today===0){const n=Math.ceil((new Date(YEAR,11,1)-now)/864e5);s.textContent=`Pierwsze okienko otworzysz za ${n} ${n===1?"dzień":"dni"}`}
+  else if(today>=24)s.textContent="Wszystkie okienka są już otwarte ✦";
+  else s.textContent=`Dziś ${today} grudnia — otwórz okienko nr ${today}`;
+}
+function drawGrid(){
+  $("grid").innerHTML=ORDER.map((d,i)=>{
+    const ok=unlocked(d),isOpen=ok&&opened.includes(d);
+    return `<button class="door c${i%3} ${BIG[d]||""} ${isOpen?"open":""}" data-d="${d}" aria-label="Okienko ${d}${ok?"":" (zamknięte)"}">
+      <div class="pic">${isOpen?media(d,"grid"):""}</div>
+      <div class="lid"><b>${d}</b>${ok?"":"<i>🔒</i>"}</div></button>`}).join("");
+  wallet();
+}
+
+let tt;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)};
+const bar=()=>{$("extra").innerHTML='<div class="bar"><i id="prog"></i></div>';return v=>{const p=$("prog");if(p)p.style.width=Math.min(100,v*100)+"%"}};
+
+/* ---------- ZABAWY ---------- */
+let cleanup=()=>{};
+const GAMES={
+ zdrapka:(st,done)=>scratch(st,done,false),
+ szron:(st,done)=>scratch(st,done,true),
+ prezent(st,done){
+  hint("Złap prezent i potrząśnij nim mocno w lewo i prawo!");
+  const L=layer(st,'<div class="giftbg"></div><div class="gift"></div>');const g=L.querySelector(".gift");const set=bar();
+  let down=false,lx=0,dir=0,acc=0,n=0,need=10;
+  const mv=e=>{if(!down)return;const dx=e.clientX-lx;if(Math.abs(dx)<4)return;const nd=Math.sign(dx);acc+=Math.abs(dx);
+    if(nd!==dir&&acc>18){n++;acc=0;set(n/need)}dir=nd;lx=e.clientX;
+    g.style.transform=`rotate(${nd*(6+n)}deg) translateX(${nd*(4+n)}px)`;if(n>=need){down=false;g.style.transform="scale(1.4)";finish(L,done)}};
+  g.onpointerdown=e=>{down=true;lx=e.clientX;g.setPointerCapture(e.pointerId)};g.onpointermove=mv;
+  g.onpointerup=g.onpointercancel=()=>{down=false;g.style.transform=""};
+ },
+ papier(st,done){
+  hint("Rozerwij papier — stuknij w każdy kawałek!");
+  const L=layer(st,`<div class="paper">${Array.from({length:12},()=>'<button aria-label="Kawałek papieru"></button>').join("")}</div>`);
+  let n=0;const set=bar();
+  L.querySelectorAll("button").forEach(b=>b.onclick=()=>{const a=Math.random()*360;b.style.transform=`translate(${Math.cos(a)*300}px,${Math.sin(a)*300}px) rotate(${a}deg)`;b.classList.add("fly");n++;set(n/12);if(n===12)finish(L,done)});
+ },
+ banki(st,done){
+  hint("Przebij wszystkie bańki, żeby wyostrzyć zdjęcie!");
+  const img=st.querySelector(".media");const N=9;let n=0;const set=bar();img.style.filter="blur(22px)";
+  const L=layer(st,Array.from({length:N},(_,i)=>`<button class="bub" aria-label="Bańka" style="left:${8+(i%3)*30+Math.random()*6}%;top:${6+Math.floor(i/3)*30+Math.random()*6}%;animation-delay:-${Math.random()*3}s"></button>`).join(""));
+  L.querySelectorAll(".bub").forEach(b=>b.onclick=()=>{b.classList.add("pop");n++;set(n/N);img.style.filter=`blur(${22*(1-n/N)}px)`;if(n===N)finish(L,done)});
+ },
+ kurtyna(st,done){
+  hint("Pociągnij za złoty sznurek w dół!");
+  const L=layer(st,'<div class="curt" id="curt"><span>Gotowa?</span><div class="cord"></div></div><div class="handle" id="hdl" aria-label="Sznurek"></div>');
+  const c=L.querySelector("#curt"),h=L.querySelector("#hdl");c.style.transform="translateY(-80px)";
+  let y0=null,p=0;const H=()=>st.clientHeight;
+  h.onpointerdown=e=>{y0=e.clientY;h.setPointerCapture(e.pointerId);c.style.transition="none"};
+  h.onpointermove=e=>{if(y0===null)return;p=Math.max(0,(e.clientY-y0)/(H()*.45));c.style.transform=`translateY(calc(-80px - ${Math.min(p,1)*100}%))`;if(p>=1){y0=null;finish(L,done)}};
+  h.onpointerup=h.onpointercancel=()=>{if(y0===null)return;y0=null;c.style.transition="transform .4s";c.style.transform="translateY(-80px)"};
+ },
+ swieczka(st,done){
+  hint("Przytrzymaj przycisk i zdmuchnij świeczkę!");
+  const img=st.querySelector(".media");img.style.filter="blur(20px) brightness(.6)";
+  const L=layer(st,'<div class="candle"><div class="flame" id="fl"></div></div>');const f=L.querySelector("#fl");
+  $("extra").innerHTML='<div class="bar"><i id="prog"></i></div><button class="btn" id="blow">Przytrzymaj i dmuchaj</button>';
+  const b=$("blow");let held=false,p=0,last=performance.now(),raf;
+  const loop=t=>{const dt=t-last;last=t;p=Math.max(0,Math.min(1,p+(held?dt/2200:-dt/1500)));
+    f.style.scale=`${1-p*.9} ${1-p*.6}`;f.style.opacity=1-p*.7;img.style.filter=`blur(${20*(1-p)}px) brightness(${.6+.4*p})`;$("prog").style.width=p*100+"%";
+    if(p>=1){f.style.opacity=0;b.remove();finish(L,done);return}raf=requestAnimationFrame(loop)};
+  b.onpointerdown=e=>{e.preventDefault();held=true};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>held=false;
+  b.onkeydown=e=>{if(e.key===" "||e.key==="Enter")held=true};b.onkeyup=()=>held=false;
+  raf=requestAnimationFrame(loop);cleanup=()=>cancelAnimationFrame(raf);
+ },
+ zagadka(st,done,p){
+  hint("Odpowiedz na pytanie, a zdjęcie się odsłoni");
+  const img=st.querySelector(".media");img.style.filter="blur(24px)";let tries=0;
+  const L=layer(st,`<div class="quiz"><form><p>${esc(p.q||"Kto jest najlepszy?")}</p><input id="ans" autocomplete="off" placeholder="Twoja odpowiedź"><button class="btn">Sprawdź</button><div id="qmsg" style="margin-top:8px"></div></form></div>`);
+  const fm=L.querySelector("form");
+  fm.onsubmit=e=>{e.preventDefault();const v=norm($("ans").value);if(!v)return;
+    const ok=!p.a||p.a.split("|").some(a=>norm(a)===v);
+    if(ok){img.style.filter="";finish(L,done)}
+    else{tries++;fm.classList.remove("shake");void fm.offsetWidth;fm.classList.add("shake");
+      $("qmsg").innerHTML=tries>=3?'Ups! <button type="button" class="btn" id="give">Poddaję się, pokaż</button>':"Nie tym razem, spróbuj jeszcze!";
+      const gv=$("give");if(gv)gv.onclick=()=>{img.style.filter="";finish(L,done)}}};
+  setTimeout(()=>{try{$("ans").focus()}catch(e){}},50);
+ },
+ puzzle(st,done){
+  hint("Ułóż obrazek — stuknij dwa kawałki, żeby je zamienić");
+  let src=srcOf(cur);let ord=[...Array(9).keys()];
+  do{ord.sort(()=>Math.random()-.5)}while(ord.every((v,i)=>v===i));
+  const L=layer(st,'<div class="puz"></div>');const pz=L.querySelector(".puz");let sel=null;
+  const draw=()=>{pz.innerHTML=ord.map((v,i)=>`<button data-i="${i}" aria-label="Kawałek ${i+1}" style="background-image:url('${src}');background-position:${(v%3)*50}% ${Math.floor(v/3)*50}%"></button>`).join("")};
+  if(isVid(cur)){pz.innerHTML='<p style="margin:auto;grid-column:1/-1">Przygotowuję puzzle…</p>';const me=cur;frameOf(cur).then(f=>{if(cur!==me)return;src=f;draw()})}else draw();
+  pz.onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;
+    if(sel===null){sel=i;b.classList.add("sel");return}
+    [ord[sel],ord[i]]=[ord[i],ord[sel]];sel=null;draw();if(ord.every((v,k)=>v===k)){pz.style.gap="0";finish(L,done)}};
+ }
+};
+function scratch(st,done,frost){
+  hint(frost?"Szyba zamarzła — przetrzyj ją palcem!":"Zdrap złotą warstwę!");
+  const cv=document.createElement("canvas");cv.className="layer";st.appendChild(cv);
+  const r=st.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;
+  const x=cv.getContext("2d");x.scale(dpr,dpr);const W=r.width,H=r.height;
+  if(frost){const g=x.createRadialGradient(W/2,H/2,10,W/2,H/2,W*.75);g.addColorStop(0,"rgba(225,238,246,.93)");g.addColorStop(1,"rgba(190,215,232,.98)");x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.fillStyle="rgba(255,255,255,.55)";for(let i=0;i<500;i++){x.beginPath();x.arc(Math.random()*W,Math.random()*H,Math.random()*1.8,0,7);x.fill()}
+    x.fillStyle="#5d7f95";}
+  else{const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#b8913a");g.addColorStop(.35,"#f3dc93");g.addColorStop(.55,"#c79c43");g.addColorStop(1,"#f0d27f");x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.fillStyle="rgba(255,255,255,.25)";for(let i=0;i<60;i++){x.fillRect(Math.random()*W,Math.random()*H,2,2)}x.fillStyle="#6b4c12";}
+  x.textAlign="center";x.font="bold 26px Nunito,sans-serif";x.fillText(frost?"przetrzyj szybę ❄":"zdrap mnie ✦",W/2,H/2);
+  x.globalCompositeOperation="destination-out";x.lineCap="round";x.lineWidth=frost?64:44;
+  const set=bar();let down=false,lx,ly,cnt=0,fin=false;
+  const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  const check=()=>{const d=x.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let i=3;i<d.length;i+=64){t++;if(d[i]<40)c++}const v=c/t/.6;set(v);if(v>=1&&!fin){fin=true;finish(cv,done)}};
+  cv.onpointerdown=e=>{down=true;[lx,ly]=pos(e);cv.setPointerCapture(e.pointerId);x.beginPath();x.arc(lx,ly,x.lineWidth/2,0,7);x.fill()};
+  cv.onpointermove=e=>{if(!down)return;const[px,py]=pos(e);x.beginPath();x.moveTo(lx,ly);x.lineTo(px,py);x.stroke();lx=px;ly=py;if(++cnt%8===0)check()};
+  cv.onpointerup=cv.onpointercancel=()=>{down=false;check()};
+}
+const hint=t=>$("hint").textContent=t;
+function layer(st,html){const d=document.createElement("div");d.className="layer";d.innerHTML=html;st.appendChild(d);return d}
+function finish(L,done){setTimeout(()=>{L.classList.add("gone");const i=$("stage").querySelector(".media");if(i){i.style.filter="";if(i.tagName==="VIDEO")playLoud(i)}done()},250)}
+function playLoud(v){v.controls=true;v.loop=false;try{v.currentTime=0}catch(e){}v.muted=false;const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})}
+
+/* ---------- okno ---------- */
+let cur=0;
+function openDay(d,play,test){
+  cur=d;cleanup();cleanup=()=>{};const p=PHOTOS[d-1];
+  $("stage").innerHTML=media(d,"stage");$("extra").innerHTML="";$("cap").innerHTML="";
+  const showCap=()=>{$("hint").textContent="";$("extra").innerHTML="";$("cap").innerHTML=`<b>${d} grudnia</b>${esc(p.cap||"")}${ticket(d)}`};
+  $("box").classList.add("on");
+  if(!play){showCap();const v=$("stage").querySelector("video");if(v)playLoud(v);return}
+  (GAMES[p.game]||GAMES.zdrapka)($("stage"),()=>{showCap();if(test)return;if(!opened.includes(d)){opened.push(d);save()}
+    const b=document.querySelector(`.door[data-d="${d}"]`);if(b){b.querySelector(".pic").innerHTML=media(d,"grid");b.classList.add("open")}
+    wallet();if(opened.length===24||(d===24))collage()},p);
+}
+const close=()=>{cleanup();const v=$("stage").querySelector("video");if(v)v.pause();$("box").classList.remove("on")};
+$("close").onclick=close;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+
+$("grid").addEventListener("click",e=>{
+  const b=e.target.closest(".door");if(!b)return;const d=+b.dataset.d;
+  if(!unlocked(d)){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+    const left=today===0?null:d-today;toast(left?`Cierpliwości! Okienko ${d} otworzysz za ${left} ${left===1?"dzień":"dni"} 🎄`:`Okienko ${d} otworzysz ${d} grudnia 🎄`);return}
+  openDay(d,!opened.includes(d));
+});
+
+function collage(){
+  const w=$("collageWrap");
+  if(!(preview||today>=24)){w.innerHTML=`<div class="wait">Kolaż ze wszystkich zdjęć odsłoni się 24 grudnia ✦</div>`;return}
+  const sz={1:"w2 h2",8:"h2",13:"w2",17:"w2 h2",22:"h2",24:"w2"};
+  w.innerHTML=`<div class="collage" id="col">${PHOTOS.map((_,i)=>`<div class="${sz[i+1]||""}" data-d="${i+1}">${media(i+1,"grid")}</div>`).join("")}</div>`;
+  const c=$("col");[...c.children].forEach((el,i)=>el.style.transitionDelay=(i*60)+"ms");
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){c.classList.add("show");io.disconnect()}},{threshold:.15});io.observe(c);
+  c.onclick=e=>{const el=e.target.closest("[data-d]");if(el)openDay(+el.dataset.d,false)};
+}
+status();drawGrid();collage();
+/* pliki obok strony (np. zdjecia/01.jpg): jeśli którego brakuje, pokaż zastępczy obrazek */
+PHOTOS.forEach(p=>{if(!p.src||/^(data:|\/_blob\/)/.test(p.src))return;
+  const el=p.kind==="video"?document.createElement("video"):new Image();
+  el.onerror=()=>{p.src="";drawGrid();collage()};if(p.kind==="video")el.preload="metadata";el.src=p.src});
+
+/* ---------- dane zapisane w bazie + tryb edycji ---------- */
+const GAME_NAMES={zdrapka:"Zdrapka",szron:"Szron",prezent:"Potrząśnij prezentem",papier:"Rozerwij papier",banki:"Bańki",kurtyna:"Kurtyna",swieczka:"Świeczka",zagadka:"Zagadka",puzzle:"Puzzle"};
+const okId=s=>typeof s==="string"&&/^[A-Za-z0-9_.:-]{1,200}$/.test(s);
+const str=(v,n)=>typeof v==="string"?v.slice(0,n):"";
+let db=null,assets=null,ref=null,dirty=false,edOpen=false;
+function apply(days){
+  if(!Array.isArray(days))return;
+  days.slice(0,24).forEach((x,i)=>{if(!x||typeof x!=="object")return;const p=PHOTOS[i];
+    if(okId(x.asset)){p.asset=x.asset;p.src="/_blob/"+x.asset;p.kind=x.kind==="video"?"video":"image"}
+    p.cap=str(x.cap,300);if(GAMES[x.game])p.game=x.game;p.q=str(x.q,300);p.a=str(x.a,300);
+    const v=x.v&&typeof x.v==="object"?x.v:null;p.v=v&&str(v.t,80)?{t:str(v.t,80),d:str(v.d,300),w:str(v.w,40)}:null});
+  drawGrid();collage();
+}
+(async()=>{
+  try{db=await claude.use("db")}catch(e){}
+  if(db){
+    ref=db.doc("cfg/main");
+    ref.onSnapshot(s=>{if(s.exists&&!(edOpen&&dirty)){apply((s.data()||{}).days)}},()=>{});
+  }
+  let user=null;try{user=await claude.use("user")}catch(e){}
+  const owner=(await user?.isOwner?.())??false;
+  if(!owner||!db)return;
+  try{assets=await claude.use("assets")}catch(e){}
+  $("edBtn").style.display="inline-flex";
+})();
+
+function rowHTML(p,i){
+  const d=i+1;
+  return `<div class="row" data-i="${i}"><b>${d}</b>
+   <div class="thumbw">${media(d,"grid","thumb")}</div>
+   <div class="fields">
+     <input data-k="cap" placeholder="Podpis (opcjonalnie)" value="${esc(p.cap||"")}" aria-label="Podpis ${d}">
+     <select data-k="game" aria-label="Zabawa ${d}">${Object.entries(GAME_NAMES).map(([k,n])=>`<option value="${k}" ${p.game===k?"selected":""}>${n}</option>`).join("")}</select>
+     <input class="full qa" data-k="q" placeholder="Pytanie zagadki" value="${esc(p.q||"")}" ${p.game==="zagadka"?"":"hidden"}>
+     <input class="full qa" data-k="a" placeholder="Odpowiedź (kilka wariantów rozdziel |, puste = każda OK)" value="${esc(p.a||"")}" ${p.game==="zagadka"?"":"hidden"}>
+     <label class="full" style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" data-k="von" ${p.v?"checked":""} style="width:22px;height:22px;min-height:0"> Dołącz voucher</label>
+     <div class="vbox full" ${p.v?"":"hidden"}>
+       <input data-k="vt" placeholder="Na co? np. masaż pleców" value="${esc(p.v?.t||"")}" maxlength="80">
+       <input data-k="vw" placeholder="Ważny do (opcjonalnie)" value="${esc(p.v?.w||"")}" maxlength="40">
+       <input class="full" data-k="vd" placeholder="Opis (opcjonalnie), np. 30 minut, z olejkiem" value="${esc(p.v?.d||"")}" maxlength="300">
+     </div>
+     <div class="acts">
+       <label>${p.asset?"Zmień zdjęcie / film":"Wybierz zdjęcie lub film"}<input type="file" accept="image/*,video/*" data-k="file"></label>
+       <button type="button" data-k="try">Wypróbuj</button><small class="st"></small>
+     </div>
+   </div></div>`;
+}
+const drawRows=()=>{$("edRows").innerHTML=PHOTOS.map(rowHTML).join("")};
+const edMsg=t=>$("edMsg").textContent=t;
+$("edBtn").onclick=()=>{edOpen=true;dirty=false;drawRows();$("ed").classList.add("on")};
+$("edClose").onclick=()=>{if(dirty&&!$("edClose").dataset.sure){$("edClose").dataset.sure=1;$("edClose").textContent="Zamknij bez zapisu";edMsg("Masz niezapisane zmiany.");return}
+  delete $("edClose").dataset.sure;$("edClose").textContent="Zamknij";edOpen=false;$("ed").classList.remove("on");drawGrid();collage()};
+$("edRows").addEventListener("input",e=>{const r=e.target.closest(".row"),k=e.target.dataset.k;if(!r||!k||k==="file")return;
+  const p=PHOTOS[+r.dataset.i];dirty=true;
+  if(k==="von"){r.querySelector(".vbox").hidden=!e.target.checked;p.v=e.target.checked?{t:r.querySelector('[data-k="vt"]').value||"Niespodzianka",d:r.querySelector('[data-k="vd"]').value,w:r.querySelector('[data-k="vw"]').value}:null;if(e.target.checked&&!r.querySelector('[data-k="vt"]').value)r.querySelector('[data-k="vt"]').value="Niespodzianka";return}
+  if(k==="vt"||k==="vd"||k==="vw"){p.v=p.v||{t:"",d:"",w:""};p.v[k[1]]=e.target.value;return}
+  p[k]=e.target.value;
+  if(k==="game")r.querySelectorAll(".qa").forEach(q=>q.hidden=e.target.value!=="zagadka")});
+$("edRows").addEventListener("click",e=>{const b=e.target.closest('[data-k="try"]');if(!b)return;const i=+b.closest(".row").dataset.i;openDay(i+1,true,true)});
+async function shrink(file){
+  try{const bmp=await createImageBitmap(file);const m=1600,s=Math.min(1,m/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",.86))}catch(e){return file}
+}
+$("edRows").addEventListener("change",async e=>{
+  if(e.target.dataset.k!=="file")return;const f=e.target.files[0];if(!f)return;
+  const r=e.target.closest(".row"),i=+r.dataset.i,st=r.querySelector(".st");
+  if(!assets){st.textContent="Wgrywanie niedostępne w tym widoku";return}
+  const vid=/^video\//.test(f.type);
+  if(vid&&f.size>20*1024*1024){st.textContent="Film jest za duży (max 20 MB) — skróć go albo nagraj w niższej jakości";e.target.value="";return}
+  st.textContent=vid?"Wysyłanie filmu…":"Wysyłanie…";
+  try{const res=await assets.upload(vid?f:await shrink(f));if(!okId(res.id))throw 0;
+    PHOTOS[i].asset=res.id;PHOTOS[i].src="/_blob/"+res.id;PHOTOS[i].kind=vid?"video":"image";r.querySelector(".thumbw").innerHTML=media(i+1,"grid","thumb");st.textContent="Gotowe ✓";dirty=true;edMsg("Zdjęcie wgrane — pamiętaj, żeby zapisać zmiany.")}
+  catch(err){st.textContent="Nie udało się wysłać, spróbuj jeszcze raz"}
+  e.target.value="";
+});
+let saving=false;
+$("edSave").onclick=async()=>{
+  if(saving||!ref)return;saving=true;edMsg("Zapisywanie…");
+  const days=PHOTOS.map(p=>({asset:p.asset||"",kind:p.kind||"image",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",v:p.v&&p.v.t?{t:p.v.t,d:p.v.d||"",w:p.v.w||""}:null}));
+  try{await ref.set({days});dirty=false;edMsg("Zapisane ✓ Zmiany są już widoczne na stronie.")}
+  catch(err){edMsg(err&&err.code==="quota_exceeded"?"Brak miejsca w bazie.":"Nie udało się zapisać — spróbuj jeszcze raz.")}
+  saving=false;
+};
+
+/* ---------- przypomnienia (.ics) — tylko w wersji samodzielnej ---------- */
+if(STANDALONE){$("remind").hidden=false;$("remind").style.display="flex"}
+$("rBtn").onclick=()=>{
+  const [hh,mm]=($("rHour").value||"08:00").split(":").map(n=>String(+n||0).padStart(2,"0"));
+  const url=/^https?:/.test(location.href)?location.href.split("#")[0]:"";
+  const pad=n=>String(n).padStart(2,"0");const stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+  let ev="";for(let d=1;d<=24;d++){const end=new Date(YEAR,11,d,+hh,+mm+15);if(new Date(YEAR,11,d,23,59)<now)continue;
+    ev+=`BEGIN:VEVENT\r\nUID:adwent-${YEAR}-${d}-${Math.random().toString(36).slice(2)}@kalendarz\r\nDTSTAMP:${stamp}\r\nDTSTART:${YEAR}12${pad(d)}T${hh}${mm}00\r\nDTEND:${YEAR}12${pad(d)}T${pad(end.getHours())}${pad(end.getMinutes())}00\r\nSUMMARY:🎄 Otwórz okienko nr ${d}!\r\n${url?`URL:${url}\r\nDESCRIPTION:${url}\r\n`:""}BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Okienko nr ${d} czeka!\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`}
+  if(!ev){toast("Wszystkie okienka już za Tobą ✦");return}
+  const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Kalendarz adwentowy//PL\r\nCALSCALE:GREGORIAN\r\n${ev}END:VCALENDAR\r\n`;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="przypomnienia-adwent.ics";document.body.appendChild(a);a.click();a.remove();
+  toast("Otwórz pobrany plik, żeby dodać przypomnienia 🔔");
+};
+
+/* ---------- eksport wersji bez Claude ---------- */
+const toDataURL=async(src,vid)=>{
+  const blob=await (await fetch(src)).blob();
+  try{if(vid)throw 0;const bmp=await createImageBitmap(blob);const s=Math.min(1,1280/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.82)}
+  catch(e){return await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(blob)})}
+};
+let exporting=false;
+$("edExport").onclick=async()=>{
+  if(exporting)return;
+  if(dirty){edMsg("Najpierw zapisz zmiany, potem pobierz wersję bez Claude.");return}
+  let dl=null;try{dl=await claude.use("downloads")}catch(e){}
+  if(!dl){edMsg("Pobieranie nie działa w tym widoku — otwórz stronę w przeglądarce.");return}
+  exporting=true;
+  try{
+    const out=[];
+    for(let i=0;i<24;i++){const p=PHOTOS[i];edMsg(`Pakowanie zdjęć… ${i+1}/24`);
+      out.push({kind:p.kind||"image",src:p.asset?await toDataURL("/_blob/"+p.asset,p.kind==="video"):"",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",v:p.v&&p.v.t?p.v:null})}
+    const a=SELF_JS.indexOf("const PHOTOS = ["),b=SELF_JS.indexOf("/* ================================================ */");
+    if(a<0||b<0)throw new Error("tpl");
+    const js=(SELF_JS.slice(0,a)+"const PHOTOS = "+JSON.stringify(out).replace(/</g,"\\u003c")+";\n"+SELF_JS.slice(b)).replace("const STANDALONE=true;","const STANDALONE=true;");
+    const html="<!DOCTYPE html>\n<html lang=\"pl\">\n<head>"+HEAD+"</head>\n<body>"+PRISTINE+"<script>"+js+"<\/script>\n</body>\n</html>\n";
+    edMsg("Gotowe — zapisz plik.");
+    await dl.save({filename:"kalendarz-adwentowy.html",data:new Blob([html])});
+    edMsg("Plik zapisany ✓ Wrzuć go na hosting (np. tiiny.host albo app.netlify.com/drop) i wyślij jej link.");
+  }catch(err){edMsg(err&&err.code==="declined"?"Pobieranie anulowane.":err&&err.code==="host_unavailable"?"Ta aplikacja nie zapisuje plików — otwórz stronę w przeglądarce na komputerze.":"Nie udało się przygotować pliku — spróbuj jeszcze raz.")}
+  exporting=false;
+};
+
+/* śnieg */
+const cv=$("snow"),cx=cv.getContext("2d");let fl=[];
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:Math.min(90,innerWidth/12)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.2+.6,s:Math.random()*.6+.25,w:Math.random()*6}))};
+size();addEventListener("resize",size);
+const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle="rgba(255,255,255,.75)";
+  for(const f of fl){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.3;if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}
+  requestAnimationFrame(tick)};
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)tick();
+}
+</script>
+</body>
+</html>
