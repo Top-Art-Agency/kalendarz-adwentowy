@@ -118,6 +118,7 @@ footer{margin-top:40px;color:var(--soft);font-size:14px;text-align:center}
 .wallet .ticket{margin:0;max-width:none;animation:none}
 .vbox{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,180px);gap:8px;padding:10px;border-radius:10px;background:rgba(232,194,106,.1);border:1px solid rgba(232,194,106,.3)}
 .vbox[hidden]{display:none}
+#ghBox:not([hidden]){display:grid}
 /* edycja */
 #edBtn{position:fixed;right:16px;bottom:16px;z-index:25;display:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .ed{position:fixed;inset:0;z-index:40;background:#0a2a1f;overflow:auto;display:none;padding:0 max(4vw,14px) 40px}
@@ -184,7 +185,7 @@ footer{margin-top:40px;color:var(--soft);font-size:14px;text-align:center}
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="edClose">Zamknij</button><button class="btn ghost" id="edExport">⬇ Wersja bez Claude</button><button class="btn" id="edSave">Zapisz zmiany</button></div>
     <div id="edMsg">Ten panel widzisz tylko Ty. Wgraj zdjęcia, wpisz podpisy i wybierz zabawy, a potem kliknij „Zapisz zmiany”.</div>
   </div>
-  <form id="ghBox" hidden style="max-width:640px;margin:20px auto;display:grid;gap:10px">
+  <form id="ghBox" hidden style="max-width:640px;margin:20px auto;gap:10px">
     <p style="margin:0">Połącz panel ze swoim repozytorium na GitHubie. Dane zapisują się tylko w tej przeglądarce.</p>
     <input id="ghOwner" placeholder="Nazwa użytkownika GitHub" autocomplete="username" style="font:16px Nunito,sans-serif;padding:12px;border-radius:10px;border:0">
     <input id="ghRepo" placeholder="Nazwa repozytorium, np. adwent" style="font:16px Nunito,sans-serif;padding:12px;border-radius:10px;border:0">
@@ -544,7 +545,7 @@ $("edRows").addEventListener("change",async e=>{
       await ghPut(path,await b64Blob(blob),`Dzień ${i+1}: nowe ${vid?"wideo":"zdjęcie"}`);
       const p=PHOTOS[i];p.src=path+"?v="+Date.now();p.kind=vid?"video":"image";p.preview=URL.createObjectURL(blob);
       r.querySelector(".thumbw").innerHTML=media(i+1,"grid","thumb");st.textContent="Wgrane ✓";dirty=true;edMsg("Wgrane — kliknij „Zapisz zmiany”, żeby Wikusia je zobaczyła.")}
-    catch(err){st.textContent=/401|403/.test(err&&err.message)?"Token odrzucony — połącz jeszcze raz":"Nie udało się wysłać, spróbuj jeszcze raz"}
+    catch(err){const c=(String(err&&err.message).match(/\d{3}/)||[""])[0];st.textContent=c==="403"||c==="404"?"Token nie ma prawa zapisu do tego repozytorium (błąd "+c+")":c==="401"?"Token nieważny — połącz jeszcze raz (błąd 401)":"Nie udało się wysłać, spróbuj jeszcze raz"+(c?" (błąd "+c+")":"")}
     e.target.value="";return;
   }
   if(!assets){st.textContent="Wgrywanie niedostępne w tym widoku";return}
