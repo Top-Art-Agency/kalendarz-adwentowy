@@ -184,6 +184,14 @@ footer{margin-top:40px;color:var(--soft);font-size:14px;text-align:center}
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="edClose">Zamknij</button><button class="btn ghost" id="edExport">⬇ Wersja bez Claude</button><button class="btn" id="edSave">Zapisz zmiany</button></div>
     <div id="edMsg">Ten panel widzisz tylko Ty. Wgraj zdjęcia, wpisz podpisy i wybierz zabawy, a potem kliknij „Zapisz zmiany”.</div>
   </div>
+  <form id="ghBox" hidden style="max-width:640px;margin:20px auto;display:grid;gap:10px">
+    <p style="margin:0">Połącz panel ze swoim repozytorium na GitHubie. Dane zapisują się tylko w tej przeglądarce.</p>
+    <input id="ghOwner" placeholder="Nazwa użytkownika GitHub" autocomplete="username" style="font:16px Nunito,sans-serif;padding:12px;border-radius:10px;border:0">
+    <input id="ghRepo" placeholder="Nazwa repozytorium, np. adwent" style="font:16px Nunito,sans-serif;padding:12px;border-radius:10px;border:0">
+    <input id="ghToken" type="password" placeholder="Token (github_pat_…)" autocomplete="off" style="font:16px Nunito,sans-serif;padding:12px;border-radius:10px;border:0">
+    <button class="btn" id="ghGo">Połącz z GitHubem</button>
+    <small style="color:var(--soft)">Token zrobisz w GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens: wybierz tylko to repozytorium i daj uprawnienie <b>Contents: Read and write</b>.</small>
+  </form>
   <div id="edRows"></div>
 </div>
 
@@ -191,12 +199,9 @@ footer{margin-top:40px;color:var(--soft);font-size:14px;text-align:center}
 {
 const STANDALONE=true;
 const SELF_JS=document.currentScript?document.currentScript.textContent:"";
-const PRISTINE=(()=>{const b=document.body.cloneNode(true);b.querySelectorAll("script,#ed,#edBtn").forEach(n=>n.remove());return b.innerHTML})();
+const PRISTINE=(()=>{const b=document.body.cloneNode(true);b.querySelectorAll("script").forEach(n=>n.remove());return b.innerHTML})();
 const HEAD=(()=>{const h=document.head.cloneNode(true);h.querySelectorAll("script").forEach(n=>n.remove());return h.innerHTML})();
-/* ====== TU WSTAW ZDJĘCIA, PODPISY I ZABAWY ======
-   Zdjęcia wrzuć do folderu "zdjecia" obok tego pliku jako 01.jpg, 02.jpg … 24.jpg.
-   Film zamiast zdjęcia: zmień np. src:"zdjecia/05.jpg" na src:"zdjecia/05.mp4",kind:"video"
-   cap = podpis, v = voucher (t = na co, d = opis, w = ważny do); usuń v:{…}, jeśli nie chcesz vouchera
+/* ====== DOMYŚLNE USTAWIENIA (panel edycji zapisuje zmiany w data.json) ======
    game: zdrapka | szron | prezent | papier | banki | kurtyna | swieczka | zagadka | puzzle
    dla zagadki: q = pytanie, a = odpowiedź (kilka wariantów rozdziel znakiem |, puste = każda odpowiedź OK) */
 const YEAR = 2026;
@@ -252,7 +257,7 @@ const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").re
 
 /* zastępcze obrazki, dopóki nie ma zdjęć */
 const ph={};
-const isVid=d=>PHOTOS[d-1].kind==="video"&&!!PHOTOS[d-1].src;
+const isVid=d=>PHOTOS[d-1].kind==="video"&&!!(PHOTOS[d-1].src||PHOTOS[d-1].preview);
 function media(d,mode,cls=""){const s=esc(srcOf(d));
   if(!isVid(d))return `<img class="media ${cls}" src="${s}" alt="Dzień ${d}" ${mode==="stage"?"":'loading="lazy"'}>`;
   return mode==="stage"?`<video class="media ${cls}" src="${s}" muted playsinline loop autoplay preload="auto"></video>`
@@ -262,9 +267,9 @@ function frameOf(d){return new Promise(r=>{if(!isVid(d))return r(srcOf(d));
   const fail=setTimeout(()=>{if(!ok)r(srcOf(d))},6000);
   v.onloadeddata=()=>{try{v.currentTime=Math.min(.5,(v.duration||1)/2)}catch(e){}};
   v.onseeked=()=>{try{const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);ok=true;clearTimeout(fail);r(c.toDataURL("image/jpeg",.85))}catch(e){}};
-  v.onerror=()=>{clearTimeout(fail);r(srcOf(d))};v.src=PHOTOS[d-1].src})}
+  v.onerror=()=>{clearTimeout(fail);r(srcOf(d))};v.src=PHOTOS[d-1].preview||PHOTOS[d-1].src})}
 function srcOf(d){
-  const p=PHOTOS[d-1];if(p.src)return p.src;if(ph[d])return ph[d];
+  const p=PHOTOS[d-1];if(p.preview)return p.preview;if(p.src)return p.src;if(ph[d])return ph[d];
   const c=document.createElement("canvas");c.width=c.height=600;const x=c.getContext("2d");
   const hues=[[200,40,60],[40,110,80],[230,180,90],[30,80,140]][d%4];
   const g=x.createLinearGradient(0,0,600,600);g.addColorStop(0,`rgb(${hues})`);g.addColorStop(1,"#0a2a1f");x.fillStyle=g;x.fillRect(0,0,600,600);
@@ -437,11 +442,41 @@ function apply(days){
   if(!Array.isArray(days))return;
   days.slice(0,24).forEach((x,i)=>{if(!x||typeof x!=="object")return;const p=PHOTOS[i];
     if(okId(x.asset)){p.asset=x.asset;p.src="/_blob/"+x.asset;p.kind=x.kind==="video"?"video":"image"}
+    else if(typeof x.src==="string"&&/^zdjecia\/[A-Za-z0-9_.-]{1,60}(\?v=\d{1,15})?$/.test(x.src)){p.src=x.src;p.kind=x.kind==="video"?"video":"image";p.preview=""}
     p.cap=str(x.cap,300);if(GAMES[x.game])p.game=x.game;p.q=str(x.q,300);p.a=str(x.a,300);
     const v=x.v&&typeof x.v==="object"?x.v:null;p.v=v&&str(v.t,80)?{t:str(v.t,80),d:str(v.d,300),w:str(v.w,40)}:null});
   drawGrid();collage();
 }
+/* tryb GitHub (wersja poza Claude) */
+let MODE="claude",GHC=null;
+try{GHC=JSON.parse(localStorage.getItem("gh-cfg")||"null")}catch(e){}
+const ghFetch=(path,opt={})=>fetch(`https://api.github.com/repos/${encodeURIComponent(GHC.o)}/${encodeURIComponent(GHC.r)}${path}`,{...opt,headers:{Authorization:"Bearer "+GHC.t,Accept:"application/vnd.github+json",...(opt.headers||{})}});
+async function ghPut(path,b64,msg){
+  let sha;const g=await ghFetch("/contents/"+path);if(g.ok){sha=(await g.json()).sha}
+  const r=await ghFetch("/contents/"+path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg,content:b64,...(sha?{sha}:{})})});
+  if(!r.ok)throw new Error("gh "+r.status);
+}
+const b64Blob=blob=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.onerror=j;f.readAsDataURL(blob)});
+const b64Text=t=>{const u=new TextEncoder().encode(t);let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+if(STANDALONE){
+  MODE="gh";
+  fetch("data.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&!(edOpen&&dirty))apply(j.days)}).catch(()=>{});
+  if(location.hash==="#edycja"||GHC)$("edBtn").style.display="inline-flex";
+  $("edExport").hidden=true;
+  const m=location.hostname.match(/^([A-Za-z0-9-]+)\.github\.io$/);
+  $("ghOwner").value=GHC?.o||(m?m[1]:"");$("ghRepo").value=GHC?.r||(location.pathname.split("/")[1]||"");
+}
+$("ghGo").onclick=async e=>{e.preventDefault();
+  const o=$("ghOwner").value.trim(),r=$("ghRepo").value.trim(),t=$("ghToken").value.trim();
+  if(!o||!r||!t){edMsg("Uzupełnij wszystkie trzy pola.");return}
+  GHC={o,r,t};edMsg("Sprawdzam połączenie…");
+  try{const res=await ghFetch("");const j=res.ok?await res.json():null;
+    if(!j)throw 0;if(j.permissions&&!j.permissions.push){edMsg("Token nie ma prawa zapisu do tego repozytorium.");GHC=null;return}
+    try{localStorage.setItem("gh-cfg",JSON.stringify(GHC))}catch(x){}
+    $("ghBox").hidden=true;drawRows();edMsg("Połączono ✓ Wgrywaj zdjęcia i zapisuj zmiany.")}
+  catch(x){GHC=null;edMsg("Nie udało się połączyć — sprawdź nazwę, repozytorium i token.")}};
 (async()=>{
+  if(MODE==="gh")return;
   try{db=await claude.use("db")}catch(e){}
   if(db){
     ref=db.doc("cfg/main");
@@ -470,14 +505,16 @@ function rowHTML(p,i){
        <input class="full" data-k="vd" placeholder="Opis (opcjonalnie), np. 30 minut, z olejkiem" value="${esc(p.v?.d||"")}" maxlength="300">
      </div>
      <div class="acts">
-       <label>${p.asset?"Zmień zdjęcie / film":"Wybierz zdjęcie lub film"}<input type="file" accept="image/*,video/*" data-k="file"></label>
+       <label>${p.asset||p.preview?"Zmień zdjęcie / film":"Wybierz zdjęcie lub film"}<input type="file" accept="image/*,video/*" data-k="file"></label>
        <button type="button" data-k="try">Wypróbuj</button><small class="st"></small>
      </div>
    </div></div>`;
 }
 const drawRows=()=>{$("edRows").innerHTML=PHOTOS.map(rowHTML).join("")};
 const edMsg=t=>$("edMsg").textContent=t;
-$("edBtn").onclick=()=>{edOpen=true;dirty=false;drawRows();$("ed").classList.add("on")};
+$("edBtn").onclick=()=>{edOpen=true;dirty=false;$("ed").classList.add("on");
+  if(MODE==="gh"&&!GHC){$("ghBox").hidden=false;$("edRows").innerHTML="";edMsg("Najpierw połącz panel z GitHubem.");return}
+  $("ghBox").hidden=true;drawRows()};
 $("edClose").onclick=()=>{if(dirty&&!$("edClose").dataset.sure){$("edClose").dataset.sure=1;$("edClose").textContent="Zamknij bez zapisu";edMsg("Masz niezapisane zmiany.");return}
   delete $("edClose").dataset.sure;$("edClose").textContent="Zamknij";edOpen=false;$("ed").classList.remove("on");drawGrid();collage()};
 $("edRows").addEventListener("input",e=>{const r=e.target.closest(".row"),k=e.target.dataset.k;if(!r||!k||k==="file")return;
@@ -495,18 +532,40 @@ async function shrink(file){
 $("edRows").addEventListener("change",async e=>{
   if(e.target.dataset.k!=="file")return;const f=e.target.files[0];if(!f)return;
   const r=e.target.closest(".row"),i=+r.dataset.i,st=r.querySelector(".st");
-  if(!assets){st.textContent="Wgrywanie niedostępne w tym widoku";return}
   const vid=/^video\//.test(f.type);
+  if(MODE==="gh"){
+    if(!GHC){st.textContent="Najpierw połącz z GitHubem";return}
+    if(vid&&f.size>25*1024*1024){st.textContent="Film jest za duży (max 25 MB)";e.target.value="";return}
+    st.textContent=vid?"Wysyłanie filmu…":"Wysyłanie…";
+    try{const blob=vid?f:await shrink(f);
+      if(!vid&&blob===f&&/hei[cf]/i.test(f.type+f.name)){st.textContent="Ta przeglądarka nie odczyta HEIC — wgraj z iPhone'a (Safari) albo zamień na JPG";e.target.value="";return}
+      const ext=vid?((f.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"")||"mp4"):"jpg";
+      const path=`zdjecia/${String(i+1).padStart(2,"0")}.${ext}`;
+      await ghPut(path,await b64Blob(blob),`Dzień ${i+1}: nowe ${vid?"wideo":"zdjęcie"}`);
+      const p=PHOTOS[i];p.src=path+"?v="+Date.now();p.kind=vid?"video":"image";p.preview=URL.createObjectURL(blob);
+      r.querySelector(".thumbw").innerHTML=media(i+1,"grid","thumb");st.textContent="Wgrane ✓";dirty=true;edMsg("Wgrane — kliknij „Zapisz zmiany”, żeby Wikusia je zobaczyła.")}
+    catch(err){st.textContent=/401|403/.test(err&&err.message)?"Token odrzucony — połącz jeszcze raz":"Nie udało się wysłać, spróbuj jeszcze raz"}
+    e.target.value="";return;
+  }
+  if(!assets){st.textContent="Wgrywanie niedostępne w tym widoku";return}
   if(vid&&f.size>20*1024*1024){st.textContent="Film jest za duży (max 20 MB) — skróć go albo nagraj w niższej jakości";e.target.value="";return}
   st.textContent=vid?"Wysyłanie filmu…":"Wysyłanie…";
-  try{const res=await assets.upload(vid?f:await shrink(f));if(!okId(res.id))throw 0;
+  try{const sh=vid?f:await shrink(f);
+    if(!vid&&sh===f&&/hei[cf]/i.test(f.type+f.name)){st.textContent="Ta przeglądarka nie odczyta HEIC — wgraj z iPhone'a (Safari) albo zamień na JPG";e.target.value="";return}
+    const res=await assets.upload(sh);if(!okId(res.id))throw 0;
     PHOTOS[i].asset=res.id;PHOTOS[i].src="/_blob/"+res.id;PHOTOS[i].kind=vid?"video":"image";r.querySelector(".thumbw").innerHTML=media(i+1,"grid","thumb");st.textContent="Gotowe ✓";dirty=true;edMsg("Zdjęcie wgrane — pamiętaj, żeby zapisać zmiany.")}
   catch(err){st.textContent="Nie udało się wysłać, spróbuj jeszcze raz"}
   e.target.value="";
 });
 let saving=false;
 $("edSave").onclick=async()=>{
-  if(saving||!ref)return;saving=true;edMsg("Zapisywanie…");
+  if(saving)return;
+  if(MODE==="gh"){if(!GHC)return;saving=true;edMsg("Zapisywanie na GitHubie…");
+    const days=PHOTOS.map(p=>({src:(p.src||"").startsWith("zdjecia/")?p.src:"",kind:p.kind||"image",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",v:p.v&&p.v.t?{t:p.v.t,d:p.v.d||"",w:p.v.w||""}:null}));
+    try{await ghPut("data.json",b64Text(JSON.stringify({days},null,1)),"Aktualizacja kalendarza");dirty=false;edMsg("Zapisane ✓ Za 1–2 minuty zmiany będą widoczne u Wikusi.")}
+    catch(err){edMsg(/401|403/.test(err&&err.message)?"Token odrzucony — sprawdź uprawnienia.":"Nie udało się zapisać — spróbuj jeszcze raz.")}
+    saving=false;return}
+  if(!ref)return;saving=true;edMsg("Zapisywanie…");
   const days=PHOTOS.map(p=>({asset:p.asset||"",kind:p.kind||"image",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",v:p.v&&p.v.t?{t:p.v.t,d:p.v.d||"",w:p.v.w||""}:null}));
   try{await ref.set({days});dirty=false;edMsg("Zapisane ✓ Zmiany są już widoczne na stronie.")}
   catch(err){edMsg(err&&err.code==="quota_exceeded"?"Brak miejsca w bazie.":"Nie udało się zapisać — spróbuj jeszcze raz.")}
