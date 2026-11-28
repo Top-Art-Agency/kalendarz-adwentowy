@@ -1,217 +1,221 @@
 {
  "days": [
   {
-   "src": "zdjecia/01.jpg",
+   "src": "",
    "kind": "image",
-   "cap": "Pierwszy wspólny event i my jak te ufolody zaczęliśmy zwiedzać wspólnie świat!!!",
+   "cap": "",
    "game": "zdrapka",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/02.jpg",
+   "src": "",
    "kind": "image",
-   "cap": "Drugi wspólny event gdzie poznałem dziwnego Pana z USA...",
+   "cap": "",
    "game": "papier",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/03.jpg",
+   "src": "",
    "kind": "image",
-   "cap": "Pierwsze wyjście z siostrami! Było ekstra!!! Trzeba powtórzyć! ",
+   "cap": "",
    "game": "prezent",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/04.jpg?v=1795878610845",
+   "src": "",
    "kind": "image",
-   "cap": "Później tej samej nocy były czołgi!!",
+   "cap": "",
    "game": "szron",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/05.jpg?v=1795878653521",
+   "src": "",
    "kind": "image",
-   "cap": "Później było pierwsza nocowania i straszne dziki w Poznaniu! ",
+   "cap": "",
    "game": "banki",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/06.jpg?v=1795878695774",
+   "src": "",
    "kind": "image",
-   "cap": "Weselne klimaty działo się! ",
+   "cap": "",
    "game": "kurtyna",
    "q": "",
    "a": "",
-   "v": null
+   "v": {
+    "t": "Masaż pleców",
+    "d": "30 minut, z olejkiem i dobrą muzyką",
+    "w": "31 stycznia"
+   }
   },
   {
-   "src": "zdjecia/07.jpg?v=1795879514650",
+   "src": "",
    "kind": "image",
-   "cap": "Wikusia i Fetunia, nie ma piękniejszego zdjęcia!! Ocieka miłością!!",
+   "cap": "",
    "game": "swieczka",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/08.jpg?v=1795878787018",
+   "src": "",
    "kind": "image",
-   "cap": "Pierwszy wspólny koncert!",
+   "cap": "",
    "game": "zagadka",
    "q": "Kto jest najlepszą przyjaciółką na świecie?",
-   "a": "Wikusia ",
+   "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/09.mp4?v=1795878804994",
-   "kind": "video",
-   "cap": "Powstanie legendarnego tańca",
-   "game": "banki",
+   "src": "",
+   "kind": "image",
+   "cap": "",
+   "game": "puzzle",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/10.jpg?v=1795878828014",
+   "src": "",
    "kind": "image",
-   "cap": "Staszek, opis zbędny wiadomo że legenda",
+   "cap": "",
+   "game": "prezent",
+   "q": "",
+   "a": "",
+   "v": null
+  },
+  {
+   "src": "",
+   "kind": "image",
+   "cap": "",
    "game": "zdrapka",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/11.jpg?v=1795878856391",
+   "src": "",
    "kind": "image",
-   "cap": "Wikusia stresująca się obroną ale stała się Magistrem Prawa!!!",
+   "cap": "",
    "game": "kurtyna",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/12.jpg?v=1795878878262",
+   "src": "",
    "kind": "image",
-   "cap": "Po prostu mega słodka Wikusia nic dodać nic odjąć ",
-   "game": "papier",
-   "q": "",
-   "a": "",
-   "v": null
-  },
-  {
-   "src": "zdjecia/13.jpg?v=1795878904700",
-   "kind": "image",
-   "cap": "Wikusia z dużym kolegą Nappkiem",
+   "cap": "",
    "game": "banki",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/14.jpg?v=1795878931544",
+   "src": "",
    "kind": "image",
-   "cap": "Rodzeństwo Siblings w pełnej okazałości! ",
+   "cap": "",
    "game": "szron",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/15.jpg?v=1795878954448",
+   "src": "",
    "kind": "image",
-   "cap": "SkinCare to podstawa, moje ulubione zdjęcie z Wikusią ",
-   "game": "puzzle",
+   "cap": "",
+   "game": "zagadka",
    "q": "Gdzie się poznałyśmy?",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/16.jpg?v=1795879176558",
+   "src": "",
    "kind": "image",
-   "cap": "Moim zdaniem nasza piosenka, piękna jak nasza przyjaźń! ",
+   "cap": "",
    "game": "papier",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/17.jpg?v=1795879208889",
+   "src": "",
    "kind": "image",
-   "cap": "Poznanie Pani Sławy znana jako Legenda! ",
+   "cap": "",
    "game": "swieczka",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/18.jpg?v=1795879252052",
+   "src": "",
    "kind": "image",
-   "cap": "Jak był Staszek to Miskę też muszę dodać, nasze słodkie bobaski",
+   "cap": "",
    "game": "puzzle",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/19.jpg?v=1795879282788",
+   "src": "",
    "kind": "image",
-   "cap": "Wikusia w pracy to też ważna Wikusia jak każda Wikusia",
+   "cap": "",
    "game": "zdrapka",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/20.jpg?v=1795879315778",
+   "src": "",
    "kind": "image",
-   "cap": "Kolejne weselne, moim zdaniem Wikusia wygląda Bosko ale ja myśle, że też nienajgorzej",
+   "cap": "",
    "game": "prezent",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/21.jpg?v=1795879366867",
+   "src": "",
    "kind": "image",
-   "cap": "Był Staszek, była Miśka był Nappo ale nie zapominajmy o Natalce!!",
+   "cap": "",
    "game": "banki",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/22.jpg?v=1795879408915",
+   "src": "",
    "kind": "image",
-   "cap": "Czas na legendarną naklejkę! ",
+   "cap": "",
    "game": "kurtyna",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/23.jpg?v=1795879432210",
+   "src": "",
    "kind": "image",
-   "cap": "Ostatni (ale napewno będzie ich więcej) wspólny wyjazd!",
+   "cap": "",
    "game": "szron",
    "q": "",
    "a": "",
    "v": null
   },
   {
-   "src": "zdjecia/24.jpg?v=1795879700242",
+   "src": "",
    "kind": "image",
-   "cap": "Wesołych świąt!!!",
-   "game": "zdrapka",
+   "cap": "",
+   "game": "puzzle",
    "q": "",
    "a": "",
    "v": null
