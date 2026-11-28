@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalendarz dla Wikusi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: czuły, ciepły, zabawny — prezent od przyjaciela
    IDEA: tekturowy kalendarz adwentowy; za każdym okienkiem inna mała zabawa
@@ -100,6 +100,10 @@ footer{margin-top:40px;color:var(--soft);font-size:14px;text-align:center}
 .play{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:12px;pointer-events:none}
 .collage>div{position:relative}.thumbw{position:relative;width:96px;height:96px}
 @media(max-width:600px){.thumbw{width:72px;height:72px}}
+/* słowo na dziś */
+.word{margin:16px auto 0;max-width:460px;text-align:left;background:#f6f1e4;color:#2b2418;border-radius:12px;padding:14px 18px 16px;box-shadow:0 12px 26px rgba(0,0,0,.35);transform:rotate(-1deg);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.word small{display:block;font:800 13px Nunito,sans-serif;color:#a8202f;margin-bottom:2px}
+.word p{margin:0;font:600 25px/1.25 Caveat,"Comic Sans MS",cursive}
 /* vouchery */
 .ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;margin:16px auto 0;max-width:460px;text-align:left;color:#2a1c00;background:linear-gradient(120deg,#f6dd92,#e8c26a 55%,#d7aa48);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.4);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
 .ticket .tm{padding:16px 18px}
@@ -234,6 +238,8 @@ const PHOTOS = [
  {src:"zdjecia/24.jpg",cap:"",game:"puzzle"}
 ];
 /* ================================================ */
+const WORDS = ["Każda przygoda zaczyna się od jednego „chodźmy!”. Dziękuję, że zawsze mówisz tak.", "Śmiech z Tobą to moja ulubiona forma cardio.", "Najlepsze plany to te, których nikt nie planował.", "Dzisiaj zrób coś tylko dla siebie. Zasługujesz.", "Nawet dziki w Poznaniu nie są tak dzikie jak my razem.", "Przyjaźń to kiedy cisza też jest wygodna.", "Jesteś dowodem na to, że dobre rzeczy przychodzą niespodziewanie.", "Głośniej, śmielej, razem — tak się żyje.", "Taniec jest odpowiedzią. Pytanie nie ma znaczenia.", "Ktoś dziś pomyśli o Tobie z uśmiechem. Na przykład ja.", "Stres mija, a Ty zostajesz silniejsza. Za każdym razem.", "Bycie słodką to nie wada, to supermoc.", "Dobrzy ludzie przyciągają dobrych ludzi — i duże psy.", "Rodzina to nie tylko krew, to też ci, którzy zostają.", "Dbaj o siebie tak, jak dbasz o innych.", "Są piosenki, które od teraz zawsze będą o nas.", "Każda legenda zaczyna się od zwykłego dnia.", "Świat jest lepszy z kimś, kto rozumie Twoje żarty.", "Twoja praca jest ważna — ale Ty jesteś ważniejsza.", "Nie liczy się, gdzie jesteśmy, tylko z kim.", "Wszyscy mają swoją ekipę. Ja mam najlepszą.", "Niektóre naklejki trzymają się na zawsze. Tak jak my.", "To nie ostatni rozdział — dopiero rozgrzewka.", "Dziękuję za każdy dzień tego roku. Wesołych Świąt, Wikusiu!"];
+PHOTOS.forEach((p,i)=>{if(typeof p.w!=="string")p.w=WORDS[i]||""});
 
 const ORDER=[7,24,19,12,2,14,1,23,10,6,5,17,21,3,8,18,9,16,20,11,15,13,4,22];
 const BIG={24:"w2 h2",1:"w2",12:"h2",6:"w2",18:"h2",9:"w2",15:"w2",20:"w2",3:"h2",17:"h2"};
@@ -402,7 +408,7 @@ let cur=0;
 function openDay(d,play,test){
   cur=d;cleanup();cleanup=()=>{};const p=PHOTOS[d-1];
   $("stage").innerHTML=media(d,"stage");$("extra").innerHTML="";$("cap").innerHTML="";
-  const showCap=()=>{$("hint").textContent="";$("extra").innerHTML="";$("cap").innerHTML=`<b>${d} grudnia</b>${esc(p.cap||"")}${ticket(d)}`};
+  const showCap=()=>{$("hint").textContent="";$("extra").innerHTML="";$("cap").innerHTML=`<b>${d} grudnia</b>${esc(p.cap||"")}${p.w?`<div class="word"><small>Słowo na dziś</small><p>${esc(p.w)}</p></div>`:""}${ticket(d)}`};
   $("box").classList.add("on");
   if(!play){showCap();const v=$("stage").querySelector("video");if(v)playLoud(v);return}
   (GAMES[p.game]||GAMES.zdrapka)($("stage"),()=>{showCap();if(test)return;if(!opened.includes(d)){opened.push(d);save()}
@@ -445,7 +451,7 @@ function apply(days){
   days.slice(0,24).forEach((x,i)=>{if(!x||typeof x!=="object")return;const p=PHOTOS[i];
     if(okId(x.asset)){p.asset=x.asset;p.src="/_blob/"+x.asset;p.kind=x.kind==="video"?"video":"image"}
     else if(typeof x.src==="string"&&/^zdjecia\/[A-Za-z0-9_.-]{1,60}(\?v=\d{1,15})?$/.test(x.src)){p.src=x.src;p.kind=x.kind==="video"?"video":"image";p.preview=""}
-    p.cap=str(x.cap,300);if(GAMES[x.game])p.game=x.game;p.q=str(x.q,300);p.a=str(x.a,300);
+    p.cap=str(x.cap,300);if(GAMES[x.game])p.game=x.game;p.q=str(x.q,300);p.a=str(x.a,300);if(typeof x.w==="string")p.w=str(x.w,400);
     const v=x.v&&typeof x.v==="object"?x.v:null;p.v=v&&str(v.t,80)?{t:str(v.t,80),d:str(v.d,300),w:str(v.w,40)}:null});
   drawGrid();collage();
 }
@@ -498,6 +504,7 @@ function rowHTML(p,i){
    <div class="fields">
      <input data-k="cap" placeholder="Podpis (opcjonalnie)" value="${esc(p.cap||"")}" aria-label="Podpis ${d}">
      <select data-k="game" aria-label="Zabawa ${d}">${Object.entries(GAME_NAMES).map(([k,n])=>`<option value="${k}" ${p.game===k?"selected":""}>${n}</option>`).join("")}</select>
+     <input class="full" data-k="w" placeholder="Słowo na dziś (opcjonalnie)" value="${esc(p.w||"")}" maxlength="400" aria-label="Słowo na dziś ${d}">
      <input class="full qa" data-k="q" placeholder="Pytanie zagadki" value="${esc(p.q||"")}" ${p.game==="zagadka"?"":"hidden"}>
      <input class="full qa" data-k="a" placeholder="Odpowiedź (kilka wariantów rozdziel |, puste = każda OK)" value="${esc(p.a||"")}" ${p.game==="zagadka"?"":"hidden"}>
      <label class="full" style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" data-k="von" ${p.v?"checked":""} style="width:22px;height:22px;min-height:0"> Dołącz voucher</label>
@@ -563,12 +570,12 @@ let saving=false;
 $("edSave").onclick=async()=>{
   if(saving)return;
   if(MODE==="gh"){if(!GHC)return;saving=true;edMsg("Zapisywanie na GitHubie…");
-    const days=PHOTOS.map(p=>({src:(p.src||"").startsWith("zdjecia/")?p.src:"",kind:p.kind||"image",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",v:p.v&&p.v.t?{t:p.v.t,d:p.v.d||"",w:p.v.w||""}:null}));
+    const days=PHOTOS.map(p=>({src:(p.src||"").startsWith("zdjecia/")?p.src:"",kind:p.kind||"image",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",w:p.w||"",v:p.v&&p.v.t?{t:p.v.t,d:p.v.d||"",w:p.v.w||""}:null}));
     try{await ghPut("data.json",b64Text(JSON.stringify({days},null,1)),"Aktualizacja kalendarza");dirty=false;edMsg("Zapisane ✓ Za 1–2 minuty zmiany będą widoczne u Wikusi.")}
     catch(err){edMsg(/401|403/.test(err&&err.message)?"Token odrzucony — sprawdź uprawnienia.":"Nie udało się zapisać — spróbuj jeszcze raz.")}
     saving=false;return}
   if(!ref)return;saving=true;edMsg("Zapisywanie…");
-  const days=PHOTOS.map(p=>({asset:p.asset||"",kind:p.kind||"image",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",v:p.v&&p.v.t?{t:p.v.t,d:p.v.d||"",w:p.v.w||""}:null}));
+  const days=PHOTOS.map(p=>({asset:p.asset||"",kind:p.kind||"image",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",w:p.w||"",v:p.v&&p.v.t?{t:p.v.t,d:p.v.d||"",w:p.v.w||""}:null}));
   try{await ref.set({days});dirty=false;edMsg("Zapisane ✓ Zmiany są już widoczne na stronie.")}
   catch(err){edMsg(err&&err.code==="quota_exceeded"?"Brak miejsca w bazie.":"Nie udało się zapisać — spróbuj jeszcze raz.")}
   saving=false;
@@ -605,7 +612,7 @@ $("edExport").onclick=async()=>{
   try{
     const out=[];
     for(let i=0;i<24;i++){const p=PHOTOS[i];edMsg(`Pakowanie zdjęć… ${i+1}/24`);
-      out.push({kind:p.kind||"image",src:p.asset?await toDataURL("/_blob/"+p.asset,p.kind==="video"):"",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",v:p.v&&p.v.t?p.v:null})}
+      out.push({kind:p.kind||"image",src:p.asset?await toDataURL("/_blob/"+p.asset,p.kind==="video"):"",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",w:p.w||"",v:p.v&&p.v.t?p.v:null})}
     const a=SELF_JS.indexOf("const PHOTOS = ["),b=SELF_JS.indexOf("/* ================================================ */");
     if(a<0||b<0)throw new Error("tpl");
     const js=(SELF_JS.slice(0,a)+"const PHOTOS = "+JSON.stringify(out).replace(/</g,"\\u003c")+";\n"+SELF_JS.slice(b)).replace("const STANDALONE=true;","const STANDALONE=true;");
