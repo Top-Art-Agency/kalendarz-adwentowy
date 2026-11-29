@@ -8,7 +8,11 @@
    "q": "",
    "a": "",
    "w": "Każda przygoda zaczyna się od jednego „chodźmy!”. Dziękuję, że zawsze mówisz tak.",
-   "v": null
+   "v": {
+    "t": "Wieczór filmowy",
+    "d": "Wspólne oglądanie filmu ",
+    "w": ""
+   }
   },
   {
    "src": "zdjecia/02.jpg?v=1795881862660",
@@ -18,7 +22,11 @@
    "q": "",
    "a": "",
    "w": "Śmiech z Tobą to moja ulubiona forma cardio.",
-   "v": null
+   "v": {
+    "t": "Spacer na plaży",
+    "d": "",
+    "w": ""
+   }
   },
   {
    "src": "zdjecia/03.jpg",
