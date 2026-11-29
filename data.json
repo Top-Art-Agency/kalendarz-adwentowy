@@ -232,7 +232,11 @@
    "q": "",
    "a": "",
    "w": "Każda legenda zaczyna się od zwykłego dnia.",
-   "v": null
+   "v": {
+    "t": "Dzień na tak",
+    "d": "zgadzam się na wszystko",
+    "w": ""
+   }
   },
   {
    "src": "zdjecia/18.jpg?v=1795879252052",
