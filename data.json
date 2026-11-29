@@ -260,7 +260,11 @@
    "q": "",
    "a": "",
    "w": "Twoja praca jest ważna — ale Ty jesteś ważniejsza.",
-   "v": null
+   "v": {
+    "t": "Wieczór SPA",
+    "d": "",
+    "w": ""
+   }
   },
   {
    "src": "zdjecia/20.jpg?v=1795879315778",
