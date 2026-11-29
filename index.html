@@ -258,6 +258,9 @@ const unlocked=d=>preview||today>=d;
 let opened=[];try{opened=JSON.parse(localStorage.getItem("adwent-open")||"[]")}catch(e){}
 let used=[];try{used=JSON.parse(localStorage.getItem("adwent-used")||"[]")}catch(e){}
 const saveUsed=()=>{try{localStorage.setItem("adwent-used",JSON.stringify(used))}catch(e){}};
+const WPFX=/^\s*s[łl]owo(\s+po\s+angielsku)?\s+na\s+dzi[sś]\s*[-–—:]?\s*/i;
+const vDesc=p=>p.v&&p.v.d&&!WPFX.test(p.v.d)?p.v.d:"";
+const dayWord=p=>p.v&&p.v.d&&WPFX.test(p.v.d)?p.v.d:(p.w||p.en||"");
 function wordCard(t){t=String(t||"").replace(/^\s*s[łl]owo(\s+po\s+angielsku)?\s+na\s+dzi[sś]\s*[-–—:]?\s*/i,"").trim();if(!t)return"";
   if(/^[^=]{1,60}=\s*\S/.test(t))return engCard(t);
   return `<div class="word"><small>🇬🇧 Słowo po angielsku na dziś</small><p>${esc(t)}</p></div>`}
@@ -265,7 +268,7 @@ function engCard(t){if(!t)return"";const m=String(t).match(/^(.+?)\s*=\s*(.+?)(?
   if(!m)return `<div class="eng"><small>🇬🇧 Słowo po angielsku na dziś</small><p class="ex" style="font-style:normal">${esc(t)}</p></div>`;
   return `<div class="eng"><small>🇬🇧 Słowo po angielsku na dziś</small><div><span class="en">${esc(m[2])}</span>${m[3]?`<span class="ph">[${esc(m[3])}]</span>`:""}</div><div class="pl">= ${esc(m[1])}</div>${m[4]?`<p class="ex">„${esc(m[4])}”</p>`:""}</div>`}
 function ticket(d){const v=PHOTOS[d-1].v;if(!v||!v.t)return"";const u=used.includes(d);
-  return `<div class="ticket ${u?"used":""}" data-v="${d}"><div class="tm"><small>Voucher na</small><h3>${esc(v.t)}</h3>${v.d?`<p>${esc(v.d)}</p>`:""}${v.w?`<p><small>Ważny do: ${esc(v.w)}</small></p>`:""}
+  return `<div class="ticket ${u?"used":""}" data-v="${d}"><div class="tm"><small>Voucher na</small><h3>${esc(v.t)}</h3>${vDesc(PHOTOS[d-1])?`<p>${esc(vDesc(PHOTOS[d-1]))}</p>`:""}${v.w?`<p><small>Ważny do: ${esc(v.w)}</small></p>`:""}
   ${u?"":`<button class="use" type="button" data-use="${d}">Wykorzystaj</button>`}</div><div class="stub">${d}<span>grudnia</span></div>${u?'<div class="stamp">Wykorzystany</div>':""}</div>`}
 function wallet(){const ds=PHOTOS.map((p,i)=>i+1).filter(d=>p_ok(d));$("portfel").hidden=!ds.length;$("wallet").innerHTML=ds.map(ticket).join("")}
 const p_ok=d=>{const v=PHOTOS[d-1].v;return v&&v.t&&unlocked(d)&&opened.includes(d)};
@@ -422,7 +425,7 @@ let cur=0;
 function openDay(d,play,test){
   cur=d;cleanup();cleanup=()=>{};const p=PHOTOS[d-1];
   $("stage").innerHTML=media(d,"stage");$("extra").innerHTML="";$("cap").innerHTML="";
-  const showCap=()=>{$("hint").textContent="";$("extra").innerHTML="";$("cap").innerHTML=`<b>${d} grudnia</b>${esc(p.cap||"")}${wordCard(p.w||p.en||"")}${ticket(d)}`};
+  const showCap=()=>{$("hint").textContent="";$("extra").innerHTML="";$("cap").innerHTML=`<b>${d} grudnia</b>${esc(p.cap||"")}${wordCard(dayWord(p))}${ticket(d)}`};
   $("box").classList.add("on");
   if(!play){showCap();const v=$("stage").querySelector("video");if(v)playLoud(v);return}
   (GAMES[p.game]||GAMES.zdrapka)($("stage"),()=>{showCap();if(test)return;if(!opened.includes(d)){opened.push(d);save()}
