@@ -302,7 +302,11 @@
    "q": "",
    "a": "",
    "w": "Niektóre naklejki trzymają się na zawsze. Tak jak my.",
-   "v": null
+   "v": {
+    "t": "Życzenie do spełnienia",
+    "d": "Sama wybierasz co byś chciała ",
+    "w": ""
+   }
   },
   {
    "src": "zdjecia/23.jpg?v=1795879432210",
@@ -312,7 +316,11 @@
    "q": "",
    "a": "",
    "w": "To nie ostatni rozdział — dopiero rozgrzewka.",
-   "v": null
+   "v": {
+    "t": "Poznanie Pani Ewy",
+    "d": "",
+    "w": ""
+   }
   },
   {
    "src": "zdjecia/24.jpg?v=1795879700242",
@@ -322,7 +330,11 @@
    "q": "",
    "a": "",
    "w": "Dziękuję za każdy dzień tego roku. Wesołych Świąt, Wikusia!",
-   "v": null
+   "v": {
+    "t": "Prezent pod choinką, wszystkiego najlepszego! ",
+    "d": "",
+    "w": ""
+   }
   }
  ]
 }
