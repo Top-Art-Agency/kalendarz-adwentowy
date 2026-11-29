@@ -100,10 +100,17 @@ footer{margin-top:40px;color:var(--soft);font-size:14px;text-align:center}
 .play{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:12px;pointer-events:none}
 .collage>div{position:relative}.thumbw{position:relative;width:96px;height:96px}
 @media(max-width:600px){.thumbw{width:72px;height:72px}}
+/* słówko po angielsku */
+.eng{margin:12px auto 0;max-width:460px;text-align:left;background:#e9f1fb;color:#14233d;border-radius:12px;padding:12px 18px 14px;box-shadow:0 12px 26px rgba(0,0,0,.35);transform:rotate(.8deg);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.eng small{display:block;font:800 13px Nunito,sans-serif;color:#2f5fb5;margin-bottom:4px}
+.eng .pl{font:600 16px Nunito,sans-serif;color:#4a5a78}
+.eng .en{font:400 30px/1.1 "DM Serif Display",Georgia,serif;color:#14233d;margin-right:6px}
+.eng .ph{font:700 14px Nunito,sans-serif;color:#2f5fb5;white-space:nowrap}
+.eng .ex{margin:6px 0 0;font:600 17px/1.4 Nunito,sans-serif;color:#33415c}
 /* słowo na dziś */
 .word{margin:16px auto 0;max-width:460px;text-align:left;background:#f6f1e4;color:#2b2418;border-radius:12px;padding:14px 18px 16px;box-shadow:0 12px 26px rgba(0,0,0,.35);transform:rotate(-1deg);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
-.word small{display:block;font:800 13px Nunito,sans-serif;color:#a8202f;margin-bottom:2px}
-.word p{margin:0;font:600 25px/1.25 Caveat,"Comic Sans MS",cursive}
+.word small{display:block;font:800 13px Nunito,sans-serif;color:#a8202f;margin-bottom:4px}
+.word p{margin:0;font:700 20px/1.4 Nunito,system-ui,sans-serif}
 /* vouchery */
 .ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;margin:16px auto 0;max-width:460px;text-align:left;color:#2a1c00;background:linear-gradient(120deg,#f6dd92,#e8c26a 55%,#d7aa48);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.4);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
 .ticket .tm{padding:16px 18px}
@@ -238,6 +245,7 @@ const PHOTOS = [
  {src:"zdjecia/24.jpg",cap:"",game:"puzzle"}
 ];
 /* ================================================ */
+const EN_WORDS = ["kosmita = alien [EJ-lien] — Are we aliens? Looks like it!", "drożdże = yeast [JIST] — No yeast, no pizza night.", "ploteczki = gossip [GO-sip] — Sisters' night means gossip night.", "punktualny = punctual [PANK-czuel] — Wikusia o'clock is always punctual.", "dzik = wild boar [ŁAJLD BOR] — Watch out for wild boars in Poznań!", "druhna = bridesmaid [BRAJDZ-mejd] — Every bridesmaid needs comfy shoes.", "merdać ogonem = to wag [ŁEG] — Fetunia wags her tail when she sees you.", "chrypka = hoarse voice [HORS ŁOJS] — After the concert I had a hoarse voice.", "kołysać się = to sway [SŁEJ] — Just sway to the music.", "mruczeć = to purr [PER] — Happy cats purr.", "absolwentka = graduate [GRE-dżuet] — A law graduate in the family!", "uroczy = adorable [e-DO-rebl] — You are simply adorable.", "smycz = leash [LIJSZ] — Nappek pulls the leash like a tractor.", "rodzeństwo = siblings [SY-blingz] — Siblings fight, then share snacks.", "dyskryminacja = discrimination [dys-kry-mi-NEJ-szyn] — Wikusia's favourite word, of course.", "refren = chorus [KO-res] — Let's sing the chorus together!", "żywa legenda = living legend [LI-wing LE-dżend] — Pani Sława is a living legend.", "kuweta = litter box [LI-ter BOKS] — Miska judges you from the litter box.", "termin = deadline [DED-lajn] — Deadlines can wait, coffee first.", "parkiet = dance floor [DANS FLOR] — See you on the dance floor!", "dziób statku = bow [BAŁ] — Van Gogh stood on the bow of the ship.", "naklejka = sticker [STY-ker] — This sticker is legendary.", "wypad = getaway [GE-te-łej] — We need another getaway soon.", "opłatek = Christmas wafer [KRYS-mes ŁEJ-fer] — We share the Christmas wafer on Christmas Eve."];
 const WORDS = ["Każda przygoda zaczyna się od jednego „chodźmy!”. Dziękuję, że zawsze mówisz tak.", "Śmiech z Tobą to moja ulubiona forma cardio.", "Najlepsze plany to te, których nikt nie planował.", "Dzisiaj zrób coś tylko dla siebie. Zasługujesz.", "Nawet dziki w Poznaniu nie są tak dzikie jak my razem.", "Przyjaźń to kiedy cisza też jest wygodna.", "Jesteś dowodem na to, że dobre rzeczy przychodzą niespodziewanie.", "Głośniej, śmielej, razem — tak się żyje.", "Taniec jest odpowiedzią. Pytanie nie ma znaczenia.", "Ktoś dziś pomyśli o Tobie z uśmiechem. Na przykład ja.", "Stres mija, a Ty zostajesz silniejsza. Za każdym razem.", "Bycie słodką to nie wada, to supermoc.", "Dobrzy ludzie przyciągają dobrych ludzi — i duże psy.", "Rodzina to nie tylko krew, to też ci, którzy zostają.", "Dbaj o siebie tak, jak dbasz o innych.", "Są piosenki, które od teraz zawsze będą o nas.", "Każda legenda zaczyna się od zwykłego dnia.", "Świat jest lepszy z kimś, kto rozumie Twoje żarty.", "Twoja praca jest ważna — ale Ty jesteś ważniejsza.", "Nie liczy się, gdzie jesteśmy, tylko z kim.", "Wszyscy mają swoją ekipę. Ja mam najlepszą.", "Niektóre naklejki trzymają się na zawsze. Tak jak my.", "To nie ostatni rozdział — dopiero rozgrzewka.", "Dziękuję za każdy dzień tego roku. Wesołych Świąt, Wikusiu!"];
 PHOTOS.forEach((p,i)=>{if(typeof p.w!=="string")p.w=WORDS[i]||""});
 
@@ -250,6 +258,12 @@ const unlocked=d=>preview||today>=d;
 let opened=[];try{opened=JSON.parse(localStorage.getItem("adwent-open")||"[]")}catch(e){}
 let used=[];try{used=JSON.parse(localStorage.getItem("adwent-used")||"[]")}catch(e){}
 const saveUsed=()=>{try{localStorage.setItem("adwent-used",JSON.stringify(used))}catch(e){}};
+function wordCard(t){t=String(t||"").replace(/^\s*s[łl]owo(\s+po\s+angielsku)?\s+na\s+dzi[sś]\s*[-–—:]?\s*/i,"").trim();if(!t)return"";
+  if(/^[^=]{1,60}=\s*\S/.test(t))return engCard(t);
+  return `<div class="word"><small>🇬🇧 Słowo po angielsku na dziś</small><p>${esc(t)}</p></div>`}
+function engCard(t){if(!t)return"";const m=String(t).match(/^(.+?)\s*=\s*(.+?)(?:\s*\[(.+?)\])?(?:\s*[—–-]\s+(.+))?$/);
+  if(!m)return `<div class="eng"><small>🇬🇧 Słowo po angielsku na dziś</small><p class="ex" style="font-style:normal">${esc(t)}</p></div>`;
+  return `<div class="eng"><small>🇬🇧 Słowo po angielsku na dziś</small><div><span class="en">${esc(m[2])}</span>${m[3]?`<span class="ph">[${esc(m[3])}]</span>`:""}</div><div class="pl">= ${esc(m[1])}</div>${m[4]?`<p class="ex">„${esc(m[4])}”</p>`:""}</div>`}
 function ticket(d){const v=PHOTOS[d-1].v;if(!v||!v.t)return"";const u=used.includes(d);
   return `<div class="ticket ${u?"used":""}" data-v="${d}"><div class="tm"><small>Voucher na</small><h3>${esc(v.t)}</h3>${v.d?`<p>${esc(v.d)}</p>`:""}${v.w?`<p><small>Ważny do: ${esc(v.w)}</small></p>`:""}
   ${u?"":`<button class="use" type="button" data-use="${d}">Wykorzystaj</button>`}</div><div class="stub">${d}<span>grudnia</span></div>${u?'<div class="stamp">Wykorzystany</div>':""}</div>`}
@@ -408,7 +422,7 @@ let cur=0;
 function openDay(d,play,test){
   cur=d;cleanup();cleanup=()=>{};const p=PHOTOS[d-1];
   $("stage").innerHTML=media(d,"stage");$("extra").innerHTML="";$("cap").innerHTML="";
-  const showCap=()=>{$("hint").textContent="";$("extra").innerHTML="";$("cap").innerHTML=`<b>${d} grudnia</b>${esc(p.cap||"")}${p.w?`<div class="word"><small>Słowo na dziś</small><p>${esc(p.w)}</p></div>`:""}${ticket(d)}`};
+  const showCap=()=>{$("hint").textContent="";$("extra").innerHTML="";$("cap").innerHTML=`<b>${d} grudnia</b>${esc(p.cap||"")}${wordCard(p.w||p.en||"")}${ticket(d)}`};
   $("box").classList.add("on");
   if(!play){showCap();const v=$("stage").querySelector("video");if(v)playLoud(v);return}
   (GAMES[p.game]||GAMES.zdrapka)($("stage"),()=>{showCap();if(test)return;if(!opened.includes(d)){opened.push(d);save()}
@@ -451,7 +465,7 @@ function apply(days){
   days.slice(0,24).forEach((x,i)=>{if(!x||typeof x!=="object")return;const p=PHOTOS[i];
     if(okId(x.asset)){p.asset=x.asset;p.src="/_blob/"+x.asset;p.kind=x.kind==="video"?"video":"image"}
     else if(typeof x.src==="string"&&/^zdjecia\/[A-Za-z0-9_.-]{1,60}(\?v=\d{1,15})?$/.test(x.src)){p.src=x.src;p.kind=x.kind==="video"?"video":"image";p.preview=""}
-    p.cap=str(x.cap,300);if(GAMES[x.game])p.game=x.game;p.q=str(x.q,300);p.a=str(x.a,300);if(typeof x.w==="string")p.w=str(x.w,400);
+    p.cap=str(x.cap,300);if(GAMES[x.game])p.game=x.game;p.q=str(x.q,300);p.a=str(x.a,300);if(typeof x.w==="string")p.w=str(x.w,400);if(typeof x.en==="string")p.en=str(x.en,300);
     const v=x.v&&typeof x.v==="object"?x.v:null;p.v=v&&str(v.t,80)?{t:str(v.t,80),d:str(v.d,300),w:str(v.w,40)}:null});
   drawGrid();collage();
 }
@@ -504,7 +518,7 @@ function rowHTML(p,i){
    <div class="fields">
      <input data-k="cap" placeholder="Podpis (opcjonalnie)" value="${esc(p.cap||"")}" aria-label="Podpis ${d}">
      <select data-k="game" aria-label="Zabawa ${d}">${Object.entries(GAME_NAMES).map(([k,n])=>`<option value="${k}" ${p.game===k?"selected":""}>${n}</option>`).join("")}</select>
-     <input class="full" data-k="w" placeholder="Słowo na dziś (opcjonalnie)" value="${esc(p.w||"")}" maxlength="400" aria-label="Słowo na dziś ${d}">
+     <input class="full" data-k="w" placeholder="Słowo po angielsku na dziś, np. drożdże = yeast [jist] — No yeast, no pizza." value="${esc(p.w||"")}" maxlength="400" aria-label="Słowo po angielsku na dziś ${d}">
      <input class="full qa" data-k="q" placeholder="Pytanie zagadki" value="${esc(p.q||"")}" ${p.game==="zagadka"?"":"hidden"}>
      <input class="full qa" data-k="a" placeholder="Odpowiedź (kilka wariantów rozdziel |, puste = każda OK)" value="${esc(p.a||"")}" ${p.game==="zagadka"?"":"hidden"}>
      <label class="full" style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" data-k="von" ${p.v?"checked":""} style="width:22px;height:22px;min-height:0"> Dołącz voucher</label>
@@ -570,12 +584,12 @@ let saving=false;
 $("edSave").onclick=async()=>{
   if(saving)return;
   if(MODE==="gh"){if(!GHC)return;saving=true;edMsg("Zapisywanie na GitHubie…");
-    const days=PHOTOS.map(p=>({src:(p.src||"").startsWith("zdjecia/")?p.src:"",kind:p.kind||"image",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",w:p.w||"",v:p.v&&p.v.t?{t:p.v.t,d:p.v.d||"",w:p.v.w||""}:null}));
+    const days=PHOTOS.map(p=>({src:(p.src||"").startsWith("zdjecia/")?p.src:"",kind:p.kind||"image",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",w:p.w||"",en:p.en||"",v:p.v&&p.v.t?{t:p.v.t,d:p.v.d||"",w:p.v.w||""}:null}));
     try{await ghPut("data.json",b64Text(JSON.stringify({days},null,1)),"Aktualizacja kalendarza");dirty=false;edMsg("Zapisane ✓ Za 1–2 minuty zmiany będą widoczne u Wikusi.")}
     catch(err){edMsg(/401|403/.test(err&&err.message)?"Token odrzucony — sprawdź uprawnienia.":"Nie udało się zapisać — spróbuj jeszcze raz.")}
     saving=false;return}
   if(!ref)return;saving=true;edMsg("Zapisywanie…");
-  const days=PHOTOS.map(p=>({asset:p.asset||"",kind:p.kind||"image",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",w:p.w||"",v:p.v&&p.v.t?{t:p.v.t,d:p.v.d||"",w:p.v.w||""}:null}));
+  const days=PHOTOS.map(p=>({asset:p.asset||"",kind:p.kind||"image",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",w:p.w||"",en:p.en||"",v:p.v&&p.v.t?{t:p.v.t,d:p.v.d||"",w:p.v.w||""}:null}));
   try{await ref.set({days});dirty=false;edMsg("Zapisane ✓ Zmiany są już widoczne na stronie.")}
   catch(err){edMsg(err&&err.code==="quota_exceeded"?"Brak miejsca w bazie.":"Nie udało się zapisać — spróbuj jeszcze raz.")}
   saving=false;
@@ -612,7 +626,7 @@ $("edExport").onclick=async()=>{
   try{
     const out=[];
     for(let i=0;i<24;i++){const p=PHOTOS[i];edMsg(`Pakowanie zdjęć… ${i+1}/24`);
-      out.push({kind:p.kind||"image",src:p.asset?await toDataURL("/_blob/"+p.asset,p.kind==="video"):"",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",w:p.w||"",v:p.v&&p.v.t?p.v:null})}
+      out.push({kind:p.kind||"image",src:p.asset?await toDataURL("/_blob/"+p.asset,p.kind==="video"):"",cap:p.cap||"",game:p.game,q:p.q||"",a:p.a||"",w:p.w||"",en:p.en||"",v:p.v&&p.v.t?p.v:null})}
     const a=SELF_JS.indexOf("const PHOTOS = ["),b=SELF_JS.indexOf("/* ================================================ */");
     if(a<0||b<0)throw new Error("tpl");
     const js=(SELF_JS.slice(0,a)+"const PHOTOS = "+JSON.stringify(out).replace(/</g,"\\u003c")+";\n"+SELF_JS.slice(b)).replace("const STANDALONE=true;","const STANDALONE=true;");
