@@ -120,7 +120,11 @@
    "q": "",
    "a": "",
    "w": "Taniec jest odpowiedzią. Pytanie nie ma znaczenia.",
-   "v": null
+   "v": {
+    "t": "Wypad do muzeum",
+    "d": "",
+    "w": ""
+   }
   },
   {
    "src": "zdjecia/10.jpg?v=1795880883369",
