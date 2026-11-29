@@ -260,7 +260,8 @@ let used=[];try{used=JSON.parse(localStorage.getItem("adwent-used")||"[]")}catch
 const saveUsed=()=>{try{localStorage.setItem("adwent-used",JSON.stringify(used))}catch(e){}};
 const WPFX=/^\s*s[łl]owo(\s+po\s+angielsku)?\s+na\s+dzi[sś]\s*[-–—:]?\s*/i;
 const vDesc=p=>p.v&&p.v.d&&!WPFX.test(p.v.d)?p.v.d:"";
-const dayWord=p=>p.v&&p.v.d&&WPFX.test(p.v.d)?p.v.d:(p.w||p.en||"");
+const isEnWord=t=>/^[^=]{1,60}=\s*\S/.test(String(t||"").replace(WPFX,"").trim());
+const dayWord=p=>{if(p.v&&p.v.d&&WPFX.test(p.v.d))return p.v.d;if(isEnWord(p.w))return p.w;if(isEnWord(p.en))return p.en;return EN_WORDS[PHOTOS.indexOf(p)]||""};
 function wordCard(t){t=String(t||"").replace(/^\s*s[łl]owo(\s+po\s+angielsku)?\s+na\s+dzi[sś]\s*[-–—:]?\s*/i,"").trim();if(!t)return"";
   if(/^[^=]{1,60}=\s*\S/.test(t))return engCard(t);
   return `<div class="word"><small>🇬🇧 Słowo po angielsku na dziś</small><p>${esc(t)}</p></div>`}
