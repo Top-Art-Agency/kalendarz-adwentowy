@@ -540,8 +540,10 @@ function rowHTML(p,i){
 const drawRows=()=>{$("edRows").innerHTML=PHOTOS.map(rowHTML).join("")};
 const edMsg=t=>$("edMsg").textContent=t;
 $("edBtn").onclick=()=>{edOpen=true;dirty=false;$("ed").classList.add("on");
+  let filled=0;PHOTOS.forEach(p=>{if(!isEnWord(p.w)){const t=String(dayWord(p)).replace(WPFX,"").trim();if(t&&t!==p.w){p.w=t;filled++}}});
+  if(filled)dirty=true;
   if(MODE==="gh"&&!GHC){$("ghBox").hidden=false;$("edRows").innerHTML="";edMsg("Najpierw połącz panel z GitHubem.");return}
-  $("ghBox").hidden=true;drawRows()};
+  $("ghBox").hidden=true;drawRows();if(filled)edMsg("Uzupełniłem słowa po angielsku w "+filled+" dniach — kliknij „Zapisz zmiany”, żeby je zachować.")};
 $("edClose").onclick=()=>{if(dirty&&!$("edClose").dataset.sure){$("edClose").dataset.sure=1;$("edClose").textContent="Zamknij bez zapisu";edMsg("Masz niezapisane zmiany.");return}
   delete $("edClose").dataset.sure;$("edClose").textContent="Zamknij";edOpen=false;$("ed").classList.remove("on");drawGrid();collage()};
 $("edRows").addEventListener("input",e=>{const r=e.target.closest(".row"),k=e.target.dataset.k;if(!r||!k||k==="file")return;
