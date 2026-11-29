@@ -218,7 +218,11 @@
    "q": "",
    "a": "",
    "w": "Są piosenki, które od teraz zawsze będą o nas.",
-   "v": null
+   "v": {
+    "t": "Wypad na koncert ",
+    "d": "",
+    "w": ""
+   }
   },
   {
    "src": "zdjecia/17.jpg?v=1795879208889",
