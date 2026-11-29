@@ -97,7 +97,7 @@
    "game": "swieczka",
    "q": "",
    "a": "",
-   "w": "merdać ogonem = to wag [ŁEG] — Fetunia wags her tail when she sees you.",
+   "w": "merdać ogonem = to wag ",
    "en": "",
    "v": {
     "t": "Masaż",
@@ -112,7 +112,7 @@
    "game": "zagadka",
    "q": "Kto jest najlepszą przyjaciółką na świecie?",
    "a": "Wikusia ",
-   "w": "chrypka = hoarse voice [HORS ŁOJS] — After the concert I had a hoarse voice.",
+   "w": "chrypka = hoarse voice ",
    "en": "",
    "v": {
     "t": "Wspólne malowanie",
@@ -127,7 +127,7 @@
    "game": "banki",
    "q": "",
    "a": "",
-   "w": "kołysać się = to sway [SŁEJ] — Just sway to the music.",
+   "w": "kołysać się = to sway ",
    "en": "",
    "v": {
     "t": "Wypad do muzeum",
@@ -142,7 +142,7 @@
    "game": "zdrapka",
    "q": "",
    "a": "",
-   "w": "mruczeć = to purr [PER] — Happy cats purr.",
+   "w": "mruczeć = to purr ",
    "en": "",
    "v": {
     "t": "Pójście na msze",
@@ -157,7 +157,7 @@
    "game": "kurtyna",
    "q": "",
    "a": "",
-   "w": "absolwentka = graduate [GRE-dżuet] — A law graduate in the family!",
+   "w": "absolwentka = graduate ",
    "en": "",
    "v": {
     "t": "Nauka robienia ładnych zdjęć Wikusia",
@@ -172,7 +172,7 @@
    "game": "papier",
    "q": "",
    "a": "",
-   "w": "uroczy = adorable [e-DO-rebl] — You are simply adorable.",
+   "w": "uroczy = adorable ",
    "en": "",
    "v": {
     "t": "Wypad na łyżwy",
@@ -187,7 +187,7 @@
    "game": "banki",
    "q": "",
    "a": "",
-   "w": "smycz = leash [LIJSZ] — Nappek pulls the leash like a tractor.",
+   "w": "smycz = leash ",
    "en": "",
    "v": {
     "t": "Wspólne składanie lego",
@@ -202,7 +202,7 @@
    "game": "szron",
    "q": "",
    "a": "",
-   "w": "rodzeństwo = siblings [SY-blingz] — Siblings fight, then share snacks.",
+   "w": "rodzeństwo = siblings ",
    "en": "",
    "v": {
     "t": "Wspólne gotowanie",
@@ -217,7 +217,7 @@
    "game": "puzzle",
    "q": "Gdzie się poznałyśmy?",
    "a": "",
-   "w": "dyskryminacja = discrimination [dys-kry-mi-NEJ-szyn] — Wikusia's favourite word, of course.",
+   "w": "dyskryminacja = discrimination ",
    "en": "",
    "v": {
     "t": "Wspólne bieganie",
@@ -232,7 +232,7 @@
    "game": "papier",
    "q": "",
    "a": "",
-   "w": "refren = chorus [KO-res] — Let's sing the chorus together!",
+   "w": "refren = chorus ",
    "en": "",
    "v": {
     "t": "Wypad na koncert ",
@@ -244,10 +244,10 @@
    "src": "zdjecia/17.jpg?v=1795879208889",
    "kind": "image",
    "cap": "Poznanie Pani Sławy znana jako Legenda! ",
-   "game": "swieczka",
+   "game": "kurtyna",
    "q": "",
    "a": "",
-   "w": "żywa legenda = living legend [LI-wing LE-dżend] — Pani Sława is a living legend.",
+   "w": "żywa legenda = living legend",
    "en": "",
    "v": {
     "t": "Dzień na tak",
@@ -262,7 +262,7 @@
    "game": "puzzle",
    "q": "",
    "a": "",
-   "w": "kuweta = litter box [LI-ter BOKS] — Miska judges you from the litter box.",
+   "w": "kuweta = litter box ",
    "en": "",
    "v": {
     "t": "Wspólne narzekanie na życie",
@@ -277,7 +277,7 @@
    "game": "zdrapka",
    "q": "",
    "a": "",
-   "w": "termin = deadline [DED-lajn] — Deadlines can wait, coffee first.",
+   "w": "termin = deadline ",
    "en": "",
    "v": {
     "t": "Wieczór SPA",
@@ -292,7 +292,7 @@
    "game": "prezent",
    "q": "",
    "a": "",
-   "w": "parkiet = dance floor [DANS FLOR] — See you on the dance floor!",
+   "w": "parkiet = dance floor ",
    "en": "",
    "v": {
     "t": "Wypad na basen",
@@ -307,7 +307,7 @@
    "game": "banki",
    "q": "",
    "a": "",
-   "w": "dziób statku = bow [BAŁ] — Van Gogh stood on the bow of the ship.",
+   "w": "dziób statku = bow ",
    "en": "",
    "v": {
     "t": "Wspólne oglądanie gwiazd",
@@ -322,7 +322,7 @@
    "game": "kurtyna",
    "q": "",
    "a": "",
-   "w": "naklejka = sticker [STY-ker] — This sticker is legendary.",
+   "w": "naklejka = sticker",
    "en": "",
    "v": {
     "t": "Życzenie do spełnienia",
@@ -337,7 +337,7 @@
    "game": "szron",
    "q": "",
    "a": "",
-   "w": "wypad = getaway [GE-te-łej] — We need another getaway soon.",
+   "w": "wypad = getaway ",
    "en": "",
    "v": {
     "t": "Poznanie Pani Ewy",
@@ -352,7 +352,7 @@
    "game": "zdrapka",
    "q": "",
    "a": "",
-   "w": "opłatek = Christmas wafer [KRYS-mes ŁEJ-fer] — We share the Christmas wafer on Christmas Eve.",
+   "w": "opłatek = Christmas wafer ",
    "en": "",
    "v": {
     "t": "Prezent pod choinką, wszystkiego najlepszego! ",
