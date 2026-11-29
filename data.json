@@ -288,7 +288,11 @@
    "q": "",
    "a": "",
    "w": "Wszyscy mają swoją ekipę. Ja mam najlepszą.",
-   "v": null
+   "v": {
+    "t": "Wspólne oglądanie gwiazd",
+    "d": "",
+    "w": ""
+   }
   },
   {
    "src": "zdjecia/22.jpg?v=1795879408915",
