@@ -134,7 +134,11 @@
    "q": "",
    "a": "",
    "w": "Ktoś dziś pomyśli o Tobie z uśmiechem. Na przykład ja.",
-   "v": null
+   "v": {
+    "t": "Pójście na msze",
+    "d": "",
+    "w": ""
+   }
   },
   {
    "src": "zdjecia/11.mov?v=1795881196705",
